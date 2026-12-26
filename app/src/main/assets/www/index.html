@@ -5,19 +5,19 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#08080a;color:#f2f2f4;font-family:system-ui,sans-serif;height:100vh;overflow:hidden}
-#app{display:flex;flex-direction:column;height:100vh;padding:8px;gap:8px}
+#app{display:flex;flex-direction:column;height:100vh;padding:5px;gap:5px}
 .card{background:#121216;border:1px solid #232329;border-radius:16px}
-#topbar{display:flex;align-items:center;gap:8px;padding:8px 14px}
-.logo{font-size:19px;font-weight:800;letter-spacing:.2px}
+#topbar{display:flex;align-items:center;gap:6px;padding:5px 10px}
+.logo{font-size:16px;font-weight:800;letter-spacing:.2px}
 .sub{font-size:10px;color:#9a9aa5;letter-spacing:1px}
 #topbar .sp{flex:1}
-button{background:#1b1b21;color:#f2f2f4;border:1px solid #2b2b33;border-radius:12px;padding:9px 12px;font-size:13px;cursor:pointer}
+button{background:#1b1b21;color:#f2f2f4;border:1px solid #2b2b33;border-radius:10px;padding:7px 9px;font-size:12px;cursor:pointer}
 button:active{background:#26262f}button.on{background:#f2f2f4;color:#111;border-color:#f2f2f4;font-weight:700}
 button.big{background:#f2f2f4;color:#111;border-color:#f2f2f4;font-weight:700}
-#mid{flex:1;display:flex;gap:8px;min-height:0}
-.panel{width:228px;padding:14px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;transition:margin .25s}
-.panel.hideL{margin-left:-236px}.panel.hideR{margin-right:-236px}
-h2{font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px;margin-top:4px}
+#mid{flex:1;display:flex;gap:5px;min-height:0}
+.panel{width:min(186px,23vw);padding:10px;display:flex;flex-direction:column;gap:7px;overflow-y:auto;transition:margin .25s}
+.panel.hideL{margin-left:min(-186px,-23vw)}.panel.hideR{margin-right:min(-186px,-23vw)}
+h2{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;margin-top:4px}
 h3{font-size:11px;color:#9a9aa5;text-transform:uppercase;letter-spacing:1px;margin-top:6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
@@ -29,14 +29,14 @@ label.sl .v{float:right;color:#fff;font-weight:600}
 label.sl input{width:100%;accent-color:#f2f2f4;height:22px}
 #stageWrap{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
 #stage{flex:1;position:relative;overflow:hidden;border-radius:16px}
-#bottom{display:flex;gap:8px;align-items:stretch;padding:10px 12px}
-#tracks{width:190px;display:flex;flex-direction:column;gap:6px;font-size:13px}
-.track{display:flex;justify-content:space-between;background:#17171c;border:1px solid #232329;border-radius:10px;padding:7px 10px;cursor:pointer}
+#bottom{display:flex;gap:6px;align-items:stretch;padding:7px 9px}
+#tracks{width:150px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.track{display:flex;justify-content:space-between;background:#17171c;border:1px solid #232329;border-radius:9px;padding:5px 8px;font-size:12px;cursor:pointer}
 .track.on{border-color:#f2f2f4}
 #tlWrap{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
 #ruler{position:relative;height:20px;font-size:10px;color:#9a9aa5}
 #ruler span{position:absolute;transform:translateX(-50%)}
-#kfBar{position:relative;flex:1;min-height:34px;background:#17171c;border:1px solid #232329;border-radius:10px}
+#kfBar{position:relative;flex:1;min-height:26px;background:#17171c;border:1px solid #232329;border-radius:10px}
 .kf{position:absolute;top:11px;width:11px;height:11px;background:#f2f2f4;transform:rotate(45deg)}
 #playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff}
 #scrub{width:100%;accent-color:#f2f2f4}
@@ -49,14 +49,22 @@ label.sl input{width:100%;accent-color:#f2f2f4;height:22px}
 </style></head><body>
 <div id="app">
  <div id="topbar" class="card">
-  <div><div class="logo">Gacha Studio</div><div class="sub">Animate · Edit · Create</div></div>
+  <div><div class="logo">Gacha Studio</div><div class="sub">Animate Your Gacha Life</div></div>
   <span class="sp"></span>
-  <button id="toggleL">Panel Kiri</button>
-  <button id="modeRig" class="on">Rig Editor</button>
-  <button id="modeMotion">Motion Editor</button>
-  <button id="toggleR">Panel Kanan</button>
+  <button id="toggleL">Panel</button>
+  <button id="modeStudio" class="on">Studio</button>
+  <button id="modeRig">Rig</button>
+  <button id="modeMotion">Timeline</button>
+  <button id="toggleR">Proyek</button>
  </div>
  <div id="mid">
+  <div class="card" id="rail" style="width:44px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 5px">
+   <button id="railHome" title="Studio" style="width:34px;height:34px;padding:0">⌂</button>
+   <button id="railRig" title="Rig" style="width:34px;height:34px;padding:0">◇</button>
+   <button id="railText" title="Dialog" style="width:34px;height:34px;padding:0">T</button>
+   <button id="railProp" title="Properti" style="width:34px;height:34px;padding:0">✦</button>
+   <button id="railPanel" title="Panel" style="width:34px;height:34px;padding:0">▦</button>
+  </div>
   <div class="panel card" id="panelL">
    <h2>Karakter</h2>
    <div id="status">Memuat asset…</div>
@@ -76,26 +84,26 @@ label.sl input{width:100%;accent-color:#f2f2f4;height:22px}
    <select id="bg"><option value="grad-studio">Studio gelap</option><option value="#f7f3ec">Krem</option>
     <option value="#ffffff">Putih</option><option value="#bfe3ff">Langit</option><option value="#ffd6e8">Pink</option>
     <option value="grad-sunset">Senja</option><option value="grad-night">Malam</option><option value="grad-mint">Mint</option></select>
-   <h2>Kamera</h2>
+   <h2>Properti Kamera</h2>
    <label class="sl">Zoom <span class="v" id="camZv">100%</span><input type="range" id="camZ" min="60" max="220" value="100"></label>
    <label class="sl">Geser Kamera X <span class="v" id="camXv">0</span><input type="range" id="camX" min="-400" max="400" value="0"></label>
    <label class="sl">Geser Kamera Y <span class="v" id="camYv">0</span><input type="range" id="camY" min="-220" max="220" value="0"></label>
    <h3>Durasi Adegan</h3>
    <select id="sceneDur"><option value="5">5 detik</option><option value="10">10 detik</option><option value="15" selected>15 detik</option></select>
-   <h3>Proyek</h3>
+   <h2>Layer</h2><div id="layerList" style="display:flex;flex-direction:column;gap:6px"></div><h3>Proyek</h3>
    <div class="grid"><button id="saveBtn">Simpan</button><button id="loadBtn">Muat</button></div>
    <button id="updateBtn">Cek update</button>
    <div class="ver">Gacha Studio v0.00.1</div>
   </div>
   <div id="stageWrap" class="card"><div id="stage"><div id="svgHost" style="width:100%;height:100%"></div></div></div>
   <div class="panel card" id="panelR">
-   <h2>Ekspresi Karakter</h2>
+   <h2>Ekspresi</h2>
    <div class="grid3" id="exprs">
     <button class="exprBtn on" data-e="normal">Normal</button><button class="exprBtn" data-e="senyum">Senyum</button>
     <button class="exprBtn" data-e="kaget">Kaget</button><button class="exprBtn" data-e="marah">Marah</button>
     <button class="exprBtn" data-e="sedih">Sedih</button><button class="exprBtn" data-e="malu">Malu</button>
    </div>
-   <h2>Kontrol Rig</h2>
+   <h2>Rig Control</h2>
    <div class="boneTabs" id="boneTabs">
     <button data-b="head" class="on">Head</button><button data-b="body">Body</button>
     <button data-b="arms">Arms</button><button data-b="legs">Legs</button>
@@ -433,7 +441,7 @@ function renderFrame(t){
   CHARS.forEach((c,ci)=>{
     const st=poseAt(c,t),pose=st.pose;
     const b=c.bounds,bw=b.maxx-b.minx,bh=b.maxy-b.miny;
-    const base=Math.min((W-160)/bw,(H-110)/bh)*0.98*st.s;
+    const base=Math.min((W-90)/bw,(H-36)/bh)*1.0*st.s;
     const cx=W/2+st.x,cy=H/2+st.y;
     let parts='';
     for(const leaf of c.leaves){
@@ -483,7 +491,7 @@ function drawTimeline(t){
     d.title=`${c.name} ${k.t.toFixed(1)}s`;bar.appendChild(d);}));
   const tt=t%dur;
   $('playhead').style.left=(tt/dur*100)+'%';
-  $('time').textContent=`${Math.round(tt*20)} / ${frames}`;
+  $('time').textContent='00:'+String(Math.floor(tt)).padStart(2,'0')+' / 00:'+String(dur).padStart(2,'0');
 }
 function boneSliders(){
   const c=sel();if(!c)return;
@@ -515,6 +523,9 @@ function syncUI(){
   $('dialog').value=c.dialog||'';
   document.querySelectorAll('#exprs button').forEach(b=>b.classList.toggle('on',b.dataset.e===c.expr));
   boneSliders();
+  const ll=$('layerList');if(ll)ll.innerHTML=CHARS.map((c,i)=>`<div class="track ${i===SEL?'on':''}" data-i="${i}"><span>${c.name}</span><span>◉</span></div>`).join('')+
+    `<div class="track"><span>Efek</span><span>◉</span></div><div class="track"><span>Latar</span><span>◉</span></div>`;
+  document.querySelectorAll('#layerList .track[data-i]').forEach(el=>el.onclick=()=>{SEL=parseInt(el.dataset.i);syncUI();renderFrame(currentT());});
 }
 function currentT(){
   if(scrubT!==null)return scrubT;
@@ -533,8 +544,14 @@ async function rebuildMouth(c){
 }
 $('toggleL').onclick=()=>$('panelL').classList.toggle('hideL');
 $('toggleR').onclick=()=>$('panelR').classList.toggle('hideR');
-$('modeRig').onclick=()=>{$('modeRig').classList.add('on');$('modeMotion').classList.remove('on');showBones=true;$('bonesBtn').classList.add('on');renderFrame(currentT());};
-$('modeMotion').onclick=()=>{$('modeMotion').classList.add('on');$('modeRig').classList.remove('on');showBones=false;$('bonesBtn').classList.remove('on');renderFrame(currentT());};
+$('modeStudio').onclick=()=>{['modeStudio','modeRig','modeMotion'].forEach(i=>$(i).classList.toggle('on',i==='modeStudio'));showBones=false;renderFrame(currentT());};
+$('railHome').onclick=()=>$('modeStudio').click();
+$('railRig').onclick=()=>$('modeRig').click();
+$('railText').onclick=()=>$('dialog').focus();
+$('railProp').onclick=()=>{PROP=PROP==='stars'?'none':'stars';syncUI();renderFrame(currentT());};
+$('railPanel').onclick=()=>{$('panelL').classList.toggle('hideL');$('panelR').classList.toggle('hideR');};
+$('modeRig').onclick=()=>{['modeStudio','modeRig','modeMotion'].forEach(i=>$(i).classList.toggle('on',i==='modeRig'));showBones=true;$('bonesBtn').classList.add('on');renderFrame(currentT());};
+$('modeMotion').onclick=()=>{['modeStudio','modeRig','modeMotion'].forEach(i=>$(i).classList.toggle('on',i==='modeMotion'));showBones=false;$('bonesBtn').classList.remove('on');renderFrame(currentT());};
 $('bonesBtn').onclick=()=>{showBones=!showBones;$('bonesBtn').classList.toggle('on',showBones);renderFrame(currentT());};
 document.querySelectorAll('#boneTabs button').forEach(b=>b.onclick=()=>{
   boneTab=b.dataset.b;
