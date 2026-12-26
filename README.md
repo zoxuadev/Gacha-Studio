@@ -11,7 +11,10 @@ appears already rigged and ready to animate. No manual bone setup.
   follow the body. Limbs never detach mid-animation
 - **Flexible hair rig**: hair tips lag behind while running and lift while falling
 - **Original mouth assets** for talking, plus automatic blinking
-- **Motion presets**: Idle, Talk, Run, Run + Fall, Wave, Jump
+- **Manual rig editor**: bones on every joint — head, waist, shoulders,
+  elbows/hands, hips, knees, hair, gaze, brows — with a skeleton overlay.
+  No canned animation templates; every pose is yours and keyframable
+- **Expression presets**: Normal, Smile, Surprised, Angry, Sad, Shy
 - **Multi-character scenes**: add, duplicate, delete, drag characters directly
   on the canvas, flip, scale and rotate each one
 - **Keyframe timeline**: place keyframes and positions interpolate smoothly

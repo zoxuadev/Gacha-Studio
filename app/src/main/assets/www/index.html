@@ -4,134 +4,132 @@
 <title>Gacha Studio</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#000;color:#fff;font-family:system-ui,sans-serif;height:100vh;overflow:hidden}
-#app{display:flex;height:100vh}
-.panel{width:176px;transition:margin .25s;background:#0a0a0a;border-right:1px solid #222;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
-.panel.right{border-right:none;border-left:1px solid #222;width:176px}
-.panel.hideL{margin-left:-176px}.panel.hideR{margin-right:-176px}
-#topbar{display:flex;align-items:center;gap:8px;background:#0a0a0a;border-bottom:1px solid #222;padding:6px 10px}
+body{background:#08080a;color:#f2f2f4;font-family:system-ui,sans-serif;height:100vh;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh;padding:8px;gap:8px}
+.card{background:#121216;border:1px solid #232329;border-radius:16px}
+#topbar{display:flex;align-items:center;gap:8px;padding:8px 14px}
+.logo{font-size:19px;font-weight:800;letter-spacing:.2px}
+.sub{font-size:10px;color:#9a9aa5;letter-spacing:1px}
 #topbar .sp{flex:1}
-.tabs{display:flex;gap:4px}.tabs button{flex:1;padding:7px 2px;font-size:11px}
-label.sl{display:block;font-size:11px;color:#999;margin-top:4px}
-label.sl input{width:100%;accent-color:#ff4d6d}
-.charBtn{text-align:left}.charBtn.on{background:#ff4d6d;border-color:#ff4d6d;font-weight:700}
-#kfBar{position:relative;height:18px;background:#111;border-top:1px solid #222}
-.kf{position:absolute;top:3px;width:11px;height:11px;background:#ff4d6d;transform:rotate(45deg);cursor:pointer}
-h1{font-size:20px;letter-spacing:1px} h1 span{color:#ff4d6d}
-h2{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:6px}
-textarea{width:100%;height:86px;background:#161616;color:#ddd;border:1px solid #333;border-radius:8px;padding:7px;font-size:10px;resize:none}
-button{background:#1c1c1c;color:#fff;border:1px solid #333;border-radius:8px;padding:9px 6px;font-size:13px;cursor:pointer}
-button:active{background:#2c2c2c} button.on{background:#ff4d6d;border-color:#ff4d6d;font-weight:700}
-button.big{background:#ff4d6d;border-color:#ff4d6d;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#stageWrap{flex:1;display:flex;flex-direction:column;background:#050505}
-#stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#stage svg{width:100%;height:100%}
-#bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0a0a0a;border-top:1px solid #222}
-#bar input[type=range]{flex:1;accent-color:#ff4d6d}
-#status{font-size:11px;color:#999;line-height:1.45}
-#bubble{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#fff;color:#111;
- padding:8px 16px;border-radius:16px;font-size:15px;font-weight:600;display:none;max-width:70%}
-input[type=text]{width:100%;background:#161616;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:13px}
-select{background:#161616;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;width:100%}
-.ver{font-size:10px;color:#555;margin-top:auto}
+button{background:#1b1b21;color:#f2f2f4;border:1px solid #2b2b33;border-radius:12px;padding:9px 12px;font-size:13px;cursor:pointer}
+button:active{background:#26262f}button.on{background:#f2f2f4;color:#111;border-color:#f2f2f4;font-weight:700}
+button.big{background:#f2f2f4;color:#111;border-color:#f2f2f4;font-weight:700}
+#mid{flex:1;display:flex;gap:8px;min-height:0}
+.panel{width:228px;padding:14px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;transition:margin .25s}
+.panel.hideL{margin-left:-236px}.panel.hideR{margin-right:-236px}
+h2{font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px;margin-top:4px}
+h3{font-size:11px;color:#9a9aa5;text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+textarea{width:100%;height:64px;background:#17171c;color:#ddd;border:1px solid #2b2b33;border-radius:10px;padding:7px;font-size:10px;resize:none}
+input[type=text]{width:100%;background:#17171c;color:#fff;border:1px solid #2b2b33;border-radius:10px;padding:9px;font-size:13px}
+select{background:#17171c;color:#fff;border:1px solid #2b2b33;border-radius:10px;padding:9px;width:100%}
+label.sl{display:block;font-size:12px;color:#c9c9d2;margin-top:2px}
+label.sl .v{float:right;color:#fff;font-weight:600}
+label.sl input{width:100%;accent-color:#f2f2f4;height:22px}
+#stageWrap{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+#stage{flex:1;position:relative;overflow:hidden;border-radius:16px}
+#bottom{display:flex;gap:8px;align-items:stretch;padding:10px 12px}
+#tracks{width:190px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.track{display:flex;justify-content:space-between;background:#17171c;border:1px solid #232329;border-radius:10px;padding:7px 10px;cursor:pointer}
+.track.on{border-color:#f2f2f4}
+#tlWrap{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+#ruler{position:relative;height:20px;font-size:10px;color:#9a9aa5}
+#ruler span{position:absolute;transform:translateX(-50%)}
+#kfBar{position:relative;flex:1;min-height:34px;background:#17171c;border:1px solid #232329;border-radius:10px}
+.kf{position:absolute;top:11px;width:11px;height:11px;background:#f2f2f4;transform:rotate(45deg)}
+#playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+#scrub{width:100%;accent-color:#f2f2f4}
+#status{font-size:11px;color:#9a9aa5;line-height:1.45}
+.charBtn{text-align:left}.charBtn.on{background:#f2f2f4;color:#111;font-weight:700}
+.exprBtn{padding:10px 4px;font-size:12px}
+.boneTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.boneTabs button{padding:8px 2px;font-size:12px}
+.ver{font-size:10px;color:#666;margin-top:auto}
 </style></head><body>
 <div id="app">
- <div class="panel" id="panelL">
-  <h1>Gacha <span>Studio</span></h1>
-  <div id="status">Memuat asset…</div>
-  <div class="tabs">
-   <button data-tab="karakter" class="on">Karakter</button>
-   <button data-tab="adegan">Adegan</button>
-   <button data-tab="proyek">Proyek</button>
-  </div>
-  <div id="tab-karakter">
-   <h2>Karakter di adegan</h2>
+ <div id="topbar" class="card">
+  <div><div class="logo">Gacha Studio</div><div class="sub">Animate · Edit · Create</div></div>
+  <span class="sp"></span>
+  <button id="toggleL">Panel Kiri</button>
+  <button id="modeRig" class="on">Rig Editor</button>
+  <button id="modeMotion">Motion Editor</button>
+  <button id="toggleR">Panel Kanan</button>
+ </div>
+ <div id="mid">
+  <div class="panel card" id="panelL">
+   <h2>Karakter</h2>
+   <div id="status">Memuat asset…</div>
    <div id="charList" style="display:flex;flex-direction:column;gap:6px"></div>
-   <div class="grid">
-    <button id="addYerra">+ Yerra</button>
-    <button id="addMiya">+ Miya</button>
-   </div>
-   <button id="dupBtn">Duplikat karakter</button>
-   <button id="delBtn">Hapus karakter</button>
-   <h2>Kode OC baru</h2>
-   <textarea id="code" placeholder="Tempel kode offline OC Gacha Club di sini"></textarea>
+   <div class="grid"><button id="addYerra">+ Yerra</button><button id="addMiya">+ Miya</button></div>
+   <div class="grid"><button id="dupBtn">Duplikat</button><button id="delBtn">Hapus</button></div>
+   <h3>Kode OC baru</h3>
+   <textarea id="code" placeholder="Tempel kode offline OC Gacha Club"></textarea>
    <button class="big" id="importBtn">Tambah dari kode</button>
-   <h2>Posisi karakter terpilih</h2>
-   <label class="sl">Geser X <input type="range" id="posX" min="-520" max="520" value="0"></label>
-   <label class="sl">Geser Y <input type="range" id="posY" min="-260" max="260" value="0"></label>
-   <label class="sl">Ukuran <input type="range" id="posS" min="40" max="220" value="100"></label>
-   <label class="sl">Putar <input type="range" id="posR" min="-45" max="45" value="0"></label>
-   <button id="flipBtn">Balik arah (flip)</button>
-   <div id="status2" style="font-size:11px;color:#999;line-height:1.45">Seret karakter langsung di canvas buat mindahin. Rig pivot+parenting terpasang otomatis.</div>
-  </div>
-  <div id="tab-adegan" style="display:none">
-   <h2>Latar</h2>
-   <select id="bg"><option value="#f7f3ec">Krem</option><option value="#ffffff">Putih</option>
-    <option value="#111318">Gelap</option><option value="#bfe3ff">Langit</option><option value="#ffd6e8">Pink</option>
-    <option value="grad-sunset">Senja (gradasi)</option><option value="grad-night">Malam (gradasi)</option>
-    <option value="grad-mint">Mint (gradasi)</option></select>
    <h2>Properti</h2>
    <div class="grid" id="props">
     <button data-prop="none" class="on">Tidak ada</button><button data-prop="sun">Matahari</button>
     <button data-prop="moon">Bulan</button><button data-prop="stars">Bintang</button>
     <button data-prop="hearts">Hati</button><button data-prop="clouds">Awan</button>
    </div>
+   <h3>Latar</h3>
+   <select id="bg"><option value="grad-studio">Studio gelap</option><option value="#f7f3ec">Krem</option>
+    <option value="#ffffff">Putih</option><option value="#bfe3ff">Langit</option><option value="#ffd6e8">Pink</option>
+    <option value="grad-sunset">Senja</option><option value="grad-night">Malam</option><option value="grad-mint">Mint</option></select>
    <h2>Kamera</h2>
-   <label class="sl">Zoom <input type="range" id="camZ" min="60" max="220" value="100"></label>
-   <label class="sl">Geser kamera X <input type="range" id="camX" min="-400" max="400" value="0"></label>
-   <label class="sl">Geser kamera Y <input type="range" id="camY" min="-220" max="220" value="0"></label>
-   <h2>Durasi adegan</h2>
-   <select id="sceneDur"><option value="5">5 detik</option><option value="10" selected>10 detik</option><option value="15">15 detik</option></select>
-  </div>
-  <div id="tab-proyek" style="display:none">
-   <h2>Proyek</h2>
-   <button id="saveBtn" class="big">Simpan proyek</button>
-   <button id="loadBtn">Muat proyek tersimpan</button>
-   <button id="undoBtn">Urungkan (undo)</button>
-   <h2>Ekspor</h2>
-   <button id="pngBtn">Simpan PNG</button>
-   <button id="webmBtn">Rekam video adegan</button>
-   <h2>Aplikasi</h2>
+   <label class="sl">Zoom <span class="v" id="camZv">100%</span><input type="range" id="camZ" min="60" max="220" value="100"></label>
+   <label class="sl">Geser Kamera X <span class="v" id="camXv">0</span><input type="range" id="camX" min="-400" max="400" value="0"></label>
+   <label class="sl">Geser Kamera Y <span class="v" id="camYv">0</span><input type="range" id="camY" min="-220" max="220" value="0"></label>
+   <h3>Durasi Adegan</h3>
+   <select id="sceneDur"><option value="5">5 detik</option><option value="10">10 detik</option><option value="15" selected>15 detik</option></select>
+   <h3>Proyek</h3>
+   <div class="grid"><button id="saveBtn">Simpan</button><button id="loadBtn">Muat</button></div>
    <button id="updateBtn">Cek update</button>
-   <div class="ver" id="ver">Gacha Studio v0.00.1</div>
+   <div class="ver">Gacha Studio v0.00.1</div>
+  </div>
+  <div id="stageWrap" class="card"><div id="stage"><div id="svgHost" style="width:100%;height:100%"></div></div></div>
+  <div class="panel card" id="panelR">
+   <h2>Ekspresi Karakter</h2>
+   <div class="grid3" id="exprs">
+    <button class="exprBtn on" data-e="normal">Normal</button><button class="exprBtn" data-e="senyum">Senyum</button>
+    <button class="exprBtn" data-e="kaget">Kaget</button><button class="exprBtn" data-e="marah">Marah</button>
+    <button class="exprBtn" data-e="sedih">Sedih</button><button class="exprBtn" data-e="malu">Malu</button>
+   </div>
+   <h2>Kontrol Rig</h2>
+   <div class="boneTabs" id="boneTabs">
+    <button data-b="head" class="on">Head</button><button data-b="body">Body</button>
+    <button data-b="arms">Arms</button><button data-b="legs">Legs</button>
+   </div>
+   <div id="boneSliders"></div>
+   <button id="bonesBtn">Tampilkan tulang</button>
+   <button id="poseReset">Reset pose</button>
+   <h3>Posisi karakter</h3>
+   <label class="sl">Geser X <span class="v" id="posXv">0</span><input type="range" id="posX" min="-520" max="520" value="0"></label>
+   <label class="sl">Geser Y <span class="v" id="posYv">0</span><input type="range" id="posY" min="-260" max="260" value="0"></label>
+   <label class="sl">Ukuran <span class="v" id="posSv">100%</span><input type="range" id="posS" min="40" max="220" value="100"></label>
+   <label class="sl">Putar <span class="v" id="posRv">0°</span><input type="range" id="posR" min="-45" max="45" value="0"></label>
+   <button id="flipBtn">Balik arah (flip)</button>
+   <h3>Dialog</h3>
+   <input type="text" id="dialog" placeholder="Tulis dialog…">
+   <button id="bubbleBtn">Bubble on/off</button>
   </div>
  </div>
- <div id="stageWrap">
-  <div id="topbar">
-   <button id="toggleL">Panel kiri</button>
-   <strong style="font-size:14px">Gacha Studio</strong>
-   <span class="sp"></span>
-   <button id="kfBtn" class="big">+ Keyframe</button>
-   <button id="toggleR">Panel kanan</button>
+ <div id="bottom" class="card">
+  <div style="display:flex;flex-direction:column;gap:6px;justify-content:center">
+   <button id="playBtn" class="big" style="width:64px">Jeda</button>
+   <span id="time" style="font-size:11px;color:#9a9aa5;text-align:center">0 / 300</span>
   </div>
-  <div id="stage" style="position:relative"><div id="bubble"></div><div id="svgHost" style="width:100%;height:100%"></div></div>
-  <div id="kfBar"></div>
-  <div id="bar">
-   <button id="playBtn" style="width:52px">Jeda</button>
+  <div id="tracks"></div>
+  <div id="tlWrap">
+   <div id="ruler"></div>
+   <div id="kfBar"><div id="playhead"></div></div>
    <input type="range" id="scrub" min="0" max="1000" value="0">
-   <span id="time" style="font-size:12px;color:#999">0.0s</span>
   </div>
- </div>
- <div class="panel right" id="panelR">
-  <h2>Gerakan karakter terpilih</h2>
-  <div class="grid" id="presets">
-   <button data-p="idle" class="on">Idle</button><button data-p="talk">Bicara</button>
-   <button data-p="run">Lari</button><button data-p="fall">Lari+Jatuh</button>
-   <button data-p="wave">Melambai</button><button data-p="jump">Lompat</button>
+  <div style="display:flex;flex-direction:column;gap:6px;justify-content:center">
+   <button id="kfBtn" class="big">+ Tambah Keyframe</button>
+   <div class="grid"><button id="undoBtn">Undo</button><button id="kfClear">Hapus KF</button></div>
+   <div class="grid"><button id="pngBtn">PNG</button><button id="webmBtn">Export video</button></div>
   </div>
-  <h2>Ekspresi mulut</h2>
-  <div class="grid" id="mouths">
-   <button data-m="0" class="on">Asli</button><button data-m="39">Senyum</button>
-   <button data-m="55">Terbuka</button><button data-m="58">Kaget O</button>
-   <button data-m="54">Lebar</button><button data-m="18">Wavy</button>
-  </div>
-  <h2>Dialog karakter terpilih</h2>
-  <input type="text" id="dialog" placeholder="Tulis dialog…">
-  <button id="bubbleBtn">Tampilkan bubble</button>
-  <h2>Keyframe</h2>
-  <div id="kfInfo" style="font-size:11px;color:#999;line-height:1.5">Gerakkan karakter, geser timeline, lalu tap + Keyframe. Posisi di antara keyframe bergerak halus sendiri.</div>
-  <button id="kfClear">Hapus keyframe karakter ini</button>
  </div>
 </div>
 <script>
@@ -325,107 +323,83 @@ async function buildCharacter(codeText,mouthFrame){
   return{leaves:out,bounds:{minx:Math.min(...xs),maxx:Math.max(...xs),
           miny:Math.min(...ys),maxy:Math.max(...ys)}};
 }
-function animExtra(path,t,preset){
-  const dur=DUR[preset];const at=t%dur;
-  let run=0,fall=0,recover=0,swing=0,gx=0,gy=0,lean=0,squash=1,wave=0,jump=0;
-  if(preset==='run'||preset==='fall'){
-    const rt=preset==='run'?at+0.6:at;
-    run=ss(0,0.35,rt)*(preset==='fall'?1-ss(2.35,2.75,rt):1);
-    fall=preset==='fall'?ss(2.45,3.15,rt):0;
-    recover=preset==='fall'?ss(4.15,4.85,rt):0;
-    swing=Math.sin(rt*7.2);
-    gx=preset==='fall'?-95+135*ss(0,2.45,rt)+38*fall-25*recover:0;
-    gy=-7*Math.abs(Math.sin(rt*7.2))*run+26*fall*(1-recover);
-    lean=4*run+42*fall*(1-recover);
-    squash=1-0.10*Math.exp(-((rt-3.35)**2)/0.012);
-  }else if(preset==='jump'){
-    const p=at/dur;jump=Math.sin(p*Math.PI);gy=-46*jump;lean=5*jump;swing=Math.sin(at*7.2);
-  }else if(preset==='wave'){wave=1;swing=Math.sin(at*6);}
-  const idle=(preset==='idle'||preset==='talk'||preset==='wave');
-  const w=2*Math.PI*(t/4);
-  if(idle){gy=-2*Math.sin(2*w);lean=0.55*Math.sin(w);}
-  const settle=(preset==='fall'&&at>3.3)?Math.exp(-(at-3.3)*2.2)*Math.sin((at-3.3)*13):0;
-  const globalM=chain(tr(gx,gy),rot(lean,0,0),{a:1,b:0,c:0,d:squash,tx:0,ty:0});
-  const torsoM=rot(5*run+8*fall*(1-recover)+2*swing*run+(idle?0.8*Math.sin(w):0),0,-82);
-  const headM=rot(-7*run-14*fall*(1-recover)+2.5*Math.sin(at*7.2-0.6)*run
-                  +(idle?2.1*Math.sin(w):0)-8*jump,-5,-150);
-  const hairM=rot(-6*run-14*fall*(1-recover)+6*settle+3*Math.sin(at*7.2-1.1)*run
-                  +(idle?2.7*Math.sin(w-0.75):0)-10*jump,-5,-212);
-  const armF=rot(-26*swing*run-55*fall*(1-recover)-150*wave*(0.7+0.3*Math.sin(at*6))
-                 -40*jump+(idle?-5.5*Math.sin(w):0),-23,-133);
-  const elbowF=rot(-14*Math.max(0,swing)*run-25*fall*(1-recover)
-                   +22*wave*Math.sin(at*6),-27,-106);
-  const armB=rot(26*swing*run-45*fall*(1-recover)-40*jump+(idle?4.5*Math.sin(w):0),10,-132);
-  const elbowB=rot(-12*Math.max(0,-swing)*run-20*fall*(1-recover),13,-106);
-  const legF=rot(30*swing*run+18*fall*(1-recover)+16*jump,-8,-78);
-  const kneeF=rot(-22*Math.max(0,-swing)*run+10*fall*(1-recover)-26*jump,-10,-40);
-  const legB=rot(-30*swing*run-12*fall*(1-recover)-12*jump,8,-78);
-  const kneeB=rot(-22*Math.max(0,swing)*run+8*fall*(1-recover)-20*jump,9,-40);
-  let extra;
-  if(path.includes('.head.head.')||path.startsWith('.char.char.head.')){
-    extra=chain(globalM,torsoM,headM);
-    if(/\.(fronthair|rearhair|ahoge|ponytail|backhair)\./.test(path))extra=chain(extra,hairM);
-  }else if(path.startsWith('.char.char.shoulder.'))extra=chain(globalM,torsoM,armF);
-  else if(path.startsWith('.char.char.handx.'))extra=chain(globalM,torsoM,armF,elbowF);
-  else if(path.startsWith('.char.char.backshoulder.'))extra=chain(globalM,torsoM,armB);
-  else if(path.startsWith('.char.char.backhand.'))extra=chain(globalM,torsoM,armB,elbowB);
-  else if(path.startsWith('.char.char.thigh.'))extra=chain(globalM,legF);
-  else if(path.startsWith('.char.char.foot.'))extra=chain(globalM,legF,kneeF);
-  else if(path.startsWith('.char.char.backthigh.'))extra=chain(globalM,legB);
-  else if(path.startsWith('.char.char.backfoot.'))extra=chain(globalM,legB,kneeB);
-  else if(path.includes('.backhair.'))extra=chain(globalM,torsoM,headM,hairM);
-  else if(path.includes('.scarf.'))
-    extra=chain(globalM,torsoM,rot(-10*run-22*fall*(1-recover)
-      +4*Math.sin(at*7.2-0.8)*run+(idle?2*Math.sin(w-0.45):0),-5,-146));
-  else extra=chain(globalM,torsoM);
-  // blink
-  const bt=t%3.4;let blink=1;
-  if(bt<0.16)blink=0.08+0.92*Math.abs(bt-0.08)/0.08;
-  if(path.includes('.eye1.'))extra=chain(extra,scaleY(blink,-187));
-  if(path.includes('.eye2.'))extra=chain(extra,scaleY(blink,-187));
-  return{extra,run,fall,recover,settle,at};
-}
-function hairBend(t,preset){
-  const dur=DUR[preset],at=t%dur;
-  if(preset!=='run'&&preset!=='fall'&&preset!=='jump')return{x:3*Math.sin(2*Math.PI*t/4-0.75),y:0};
-  const rt=preset==='run'?at+0.6:at;
-  const run=ss(0,0.35,rt)*(preset==='fall'?1-ss(2.35,2.75,rt):1);
-  const fall=preset==='fall'?ss(2.45,3.15,rt):0;
-  const recover=preset==='fall'?ss(4.15,4.85,rt):0;
-  const settle=(preset==='fall'&&at>3.3)?Math.exp(-(at-3.3)*2.2)*Math.sin((at-3.3)*13):0;
-  const jump=preset==='jump'?Math.sin(at/dur*Math.PI):0;
-  return{x:-26*run-34*fall*(1-recover)+16*settle+7*Math.sin(rt*7.2-1.25)*run,
-          y:-10*run-30*fall*(1-recover)+8*Math.abs(settle)-16*jump};
-}
-let CHARS=[],SEL=0,PROP='none',undoStack=[];
+// ===== Rig manual: tulang di setiap sendi, parenting berantai =====
+const POSE0={head:0,waist:0,shF:0,elF:0,shB:0,elB:0,hipF:0,kneeF:0,hipB:0,kneeB:0,
+  hairX:0,hairY:0,gazeX:0,gazeY:0,eyeOpen:1,brow:0,breath:1};
+const BONES={
+ head:[['head','Rotasi Kepala',-45,45,'°'],['gazeX','Gerak Mata X',-6,6,''],['gazeY','Gerak Mata Y',-5,5,''],
+       ['eyeOpen','Buka Mata',0,1.4,''],['brow','Alis Naik/Turun',-8,8,''],['hairX','Rambut Ayun X',-40,40,''],['hairY','Rambut Naik Y',-40,20,'']],
+ body:[['waist','Pinggang / Badan',-35,35,'°'],['breath','Napas (skala badan)',0.94,1.08,'']],
+ arms:[['shF','Bahu Depan',-120,120,'°'],['elF','Siku/Tangan Depan',-130,60,'°'],
+       ['shB','Bahu Belakang',-120,120,'°'],['elB','Siku/Tangan Belakang',-130,60,'°']],
+ legs:[['hipF','Pinggul Depan',-90,90,'°'],['kneeF','Lutut Depan',-120,30,'°'],
+       ['hipB','Pinggul Belakang',-90,90,'°'],['kneeB','Lutut Belakang',-120,30,'°']]
+};
+const EXPR={normal:{mouth:0,eyeOpen:1,brow:0},senyum:{mouth:39,eyeOpen:0.55,brow:-3},
+ kaget:{mouth:58,eyeOpen:1.35,brow:-7},marah:{mouth:54,eyeOpen:0.7,brow:7},
+ sedih:{mouth:18,eyeOpen:0.6,brow:-5},malu:{mouth:39,eyeOpen:0.45,brow:-4}};
+let CHARS=[],SEL=0,PROP='none',undoStack=[],showBones=false,boneTab='head';
 const sceneDur=()=>parseFloat($('sceneDur').value);
 const sel=()=>CHARS[SEL];
-function snapshot(){undoStack.push(JSON.stringify(CHARS.map(c=>({...c,leaves:undefined,bounds:undefined}))));if(undoStack.length>30)undoStack.shift();}
+function snapshot(){undoStack.push(projectJSON());if(undoStack.length>30)undoStack.shift();}
 async function makeChar(name,code,x){
   const built=await buildCharacter(code,0);
   return{name,code,leaves:built.leaves,bounds:built.bounds,x:x||0,y:0,s:1,rot:0,flip:1,
-    preset:'idle',mouth:0,dialog:'',bubble:false,kfs:[]};
+    mouth:0,expr:'normal',dialog:'',bubble:false,pose:{...POSE0},kfs:[]};
 }
 async function addChar(name,code,x){
-  snapshot();
-  const c=await makeChar(name,code,x);
+  snapshot();const c=await makeChar(name,code,x);
   CHARS.push(c);SEL=CHARS.length-1;syncUI();renderFrame(currentT());
-  $('status').textContent=`${name} masuk adegan, ${c.leaves.length} potongan, rig terpasang.`;
+  $('status').textContent=`${name} masuk adegan, ${c.leaves.length} potongan, tulang terpasang di semua sendi.`;
   return c;
 }
-function kfPose(c,t){
-  if(!c.kfs.length)return{x:c.x,y:c.y,s:c.s,rot:c.rot};
+function poseAt(c,t){
+  const base={x:c.x,y:c.y,s:c.s,rot:c.rot,pose:{...c.pose}};
+  if(!c.kfs.length)return base;
   const k=[...c.kfs].sort((a,b)=>a.t-b.t);
-  if(t<=k[0].t)return k[0];
-  if(t>=k[k.length-1].t)return k[k.length-1];
+  const tt=t%sceneDur();
+  if(tt<=k[0].t)return k[0];
+  if(tt>=k[k.length-1].t)return k[k.length-1];
   for(let i=0;i<k.length-1;i++){
-    if(t>=k[i].t&&t<=k[i+1].t){
-      const f=(t-k[i].t)/Math.max(0.001,k[i+1].t-k[i].t),e=f*f*(3-2*f);
-      return{x:k[i].x+(k[i+1].x-k[i].x)*e,y:k[i].y+(k[i+1].y-k[i].y)*e,
-             s:k[i].s+(k[i+1].s-k[i].s)*e,rot:k[i].rot+(k[i+1].rot-k[i].rot)*e};
+    if(tt>=k[i].t&&tt<=k[i+1].t){
+      const f=(tt-k[i].t)/Math.max(0.001,k[i+1].t-k[i].t),e=f*f*(3-2*f);
+      const out={pose:{}};
+      for(const key of['x','y','s','rot'])out[key]=k[i][key]+(k[i+1][key]-k[i][key])*e;
+      for(const key in POSE0)out.pose[key]=k[i].pose[key]+(k[i+1].pose[key]-k[i].pose[key])*e;
+      return out;
     }
   }
-  return k[k.length-1];
+  return base;
+}
+function animExtra(path,t,pose){
+  const torsoM=chain(rot(pose.waist,0,-82),{a:1,b:0,c:0,d:pose.breath,tx:0,ty:-82+82*pose.breath});
+  const headM=rot(pose.head,-5,-150);
+  const hairM=rot(pose.hairX*0.25,-5,-212);
+  const armF=rot(pose.shF,-23,-133),elbowF=rot(pose.elF,-27,-106);
+  const armB=rot(pose.shB,10,-132),elbowB=rot(pose.elB,13,-106);
+  const legF=rot(pose.hipF,-8,-78),kneeF=rot(pose.kneeF,-10,-40);
+  const legB=rot(pose.hipB,8,-78),kneeB=rot(pose.kneeB,9,-40);
+  let extra;
+  if(path.includes('.head.head.')||path.startsWith('.char.char.head.')){
+    extra=chain(torsoM,headM);
+    if(/\.(fronthair|rearhair|ahoge|ponytail|backhair)\./.test(path))extra=chain(extra,hairM);
+  }else if(path.startsWith('.char.char.shoulder.'))extra=chain(torsoM,armF);
+  else if(path.startsWith('.char.char.handx.'))extra=chain(torsoM,armF,elbowF);
+  else if(path.startsWith('.char.char.backshoulder.'))extra=chain(torsoM,armB);
+  else if(path.startsWith('.char.char.backhand.'))extra=chain(torsoM,armB,elbowB);
+  else if(path.startsWith('.char.char.thigh.'))extra=chain(legF);
+  else if(path.startsWith('.char.char.foot.'))extra=chain(legF,kneeF);
+  else if(path.startsWith('.char.char.backthigh.'))extra=chain(legB);
+  else if(path.startsWith('.char.char.backfoot.'))extra=chain(legB,kneeB);
+  else if(path.includes('.backhair.'))extra=chain(torsoM,headM,hairM);
+  else if(path.includes('.scarf.'))extra=chain(torsoM,rot(pose.hairX*0.3,-5,-146));
+  else extra=chain(torsoM);
+  const bt=t%3.4;let blink=1;
+  if(bt<0.16)blink=0.08+0.92*Math.abs(bt-0.08)/0.08;
+  if(path.includes('.eye1.')||path.includes('.eye2.'))
+    extra=chain(extra,tr(pose.gazeX,pose.gazeY),scaleY(Math.max(0.03,pose.eyeOpen*blink),-187));
+  if(path.includes('eyebrow'))extra=chain(extra,tr(0,pose.brow));
+  return extra;
 }
 function propSVG(){
   if(PROP==='sun')return `<circle cx="1130" cy="110" r="58" fill="#ffd23f"/><circle cx="1130" cy="110" r="82" fill="#ffd23f33"/>`;
@@ -440,25 +414,30 @@ function propSVG(){
 }
 function bgSVG(){
   const v=$('bg').value;
-  const grads={'grad-sunset':['#2b1055','#ff7e5f'],'grad-night':['#0b1026','#274b73'],'grad-mint':['#d9f7e8','#7fd8be']};
-  if(grads[v])return `<defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${grads[v][0]}"/><stop offset="1" stop-color="${grads[v][1]}"/></linearGradient></defs><rect width="1280" height="720" fill="url(#bgG)"/>`;
-  return `<rect width="1280" height="720" fill="${v}"/>`;
+  const grads={'grad-studio':['#3a3a42','#17171c'],'grad-sunset':['#2b1055','#ff7e5f'],'grad-night':['#0b1026','#274b73'],'grad-mint':['#d9f7e8','#7fd8be']};
+  let grid='';
+  for(let x=0;x<=1280;x+=160)grid+=`<line x1="${x}" y1="0" x2="${x}" y2="720" stroke="#ffffff14"/>`;
+  for(let y=0;y<=720;y+=144)grid+=`<line x1="0" y1="${y}" x2="1280" y2="${y}" stroke="#ffffff14"/>`;
+  if(grads[v])return `<defs><radialGradient id="bgG" cx="0.5" cy="0.42" r="0.85"><stop offset="0" stop-color="${grads[v][0]}"/><stop offset="1" stop-color="${grads[v][1]}"/></radialGradient></defs><rect width="1280" height="720" fill="url(#bgG)"/>`+grid;
+  return `<rect width="1280" height="720" fill="${v}"/>`+grid;
 }
+const JOINTS=[['kepala',-5,-150],['pinggang',0,-82],['bahuF',-23,-133],['sikuF',-27,-106],
+ ['bahuB',10,-132],['sikuB',13,-106],['pinggulF',-8,-78],['lututF',-10,-40],
+ ['pinggulB',8,-78],['lututB',9,-40],['rambut',-5,-212]];
+const BONE_LINES=[[0,1],[1,2],[2,3],[1,4],[4,5],[1,6],[6,7],[1,8],[8,9],[0,10]];
 function renderFrame(t){
   if(!CHARS.length)return;
   const W=1280,H=720;
   const camZ=parseFloat($('camZ').value)/100,camX=parseFloat($('camX').value),camY=parseFloat($('camY').value);
   let all='';
   CHARS.forEach((c,ci)=>{
-    const pose=kfPose(c,t%DUR[c.preset]===t?t:t%sceneDur());
+    const st=poseAt(c,t),pose=st.pose;
     const b=c.bounds,bw=b.maxx-b.minx,bh=b.maxy-b.miny;
-    const base=Math.min((W-160)/bw,(H-110)/bh)*0.92*pose.s;
-    const cx=W/2+pose.x,cy=H/2+pose.y;
-    const bend=hairBend(t,c.preset);
+    const base=Math.min((W-160)/bw,(H-110)/bh)*0.98*st.s;
+    const cx=W/2+st.x,cy=H/2+st.y;
     let parts='';
     for(const leaf of c.leaves){
-      const{extra}=animExtra(leaf.path,t,c.preset);
-      const am=compose(extra,leaf.m);
+      const am=compose(animExtra(leaf.path,t,pose),leaf.m);
       const g=`<g transform="matrix(${am.a} ${am.b} ${am.c} ${am.d} ${am.tx} ${am.ty})">${leaf.inner}</g>`;
       if(/\.(fronthair|rearhair|ahoge|ponytail|backhair)\./.test(leaf.path)){
         const bands=7,y0=-282,y1=-100;
@@ -466,13 +445,21 @@ function renderFrame(t){
           const by0=y0+(y1-y0)*bi/bands,by1=y0+(y1-y0)*(bi+1)/bands,f=(bi+0.5)/bands;
           const cid=`hc_${ci}_${leaf.uid}_${bi}`;
           parts+=`<clipPath id="${cid}"><rect x="-220" y="${by0-1}" width="440" height="${by1-by0+2}"/></clipPath>`+
-            `<g clip-path="url(#${cid})" transform="translate(${bend.x*f*f} ${bend.y*f*f})">${g}</g>`;
+            `<g clip-path="url(#${cid})" transform="translate(${pose.hairX*f*f} ${pose.hairY*f*f})">${g}</g>`;
         }
       }else parts+=g;
     }
-    const ground=`<ellipse cx="0" cy="${(b.maxy+14)*base}" rx="${bw*base*0.62}" ry="20" fill="#00000018"/>`;
-    all+=`<g data-char="${ci}" transform="translate(${cx} ${cy}) rotate(${pose.rot}) scale(${base*c.flip} ${base}) translate(${-(b.minx+bw/2)} ${-(b.miny+bh/2)})">${parts}</g>`+
-      `<g transform="translate(${cx} ${cy+bh*base/2})">${ground.replace(`cy="${(b.maxy+14)*base}"`,'cy="16"')}</g>`;
+    let overlay='';
+    if(ci===SEL){
+      overlay=`<rect x="${b.minx-8}" y="${b.miny-8}" width="${bw+16}" height="${bh+16}" fill="none" stroke="#ffffff88" stroke-width="${1.6/base}"/>`+
+        [[b.minx-8,b.miny-8],[b.maxx+8,b.miny-8],[b.minx-8,b.maxy+8],[b.maxx+8,b.maxy+8]]
+        .map(([x,y])=>`<rect x="${x-5/base}" y="${y-5/base}" width="${10/base}" height="${10/base}" fill="#fff"/>`).join('');
+    }
+    if(showBones){
+      overlay+=BONE_LINES.map(([a2,b2])=>`<line x1="${JOINTS[a2][1]}" y1="${JOINTS[a2][2]}" x2="${JOINTS[b2][1]}" y2="${JOINTS[b2][2]}" stroke="#ffd23f" stroke-width="${2.4/base}"/>`).join('')+
+        JOINTS.map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="${5/base}" fill="#111" stroke="#ffd23f" stroke-width="${2/base}"/><text x="${x+8/base}" y="${y}" font-size="${13/base}" fill="#ffd23f" font-family="system-ui">${n}</text>`).join('');
+    }
+    all+=`<g data-char="${ci}" transform="translate(${cx} ${cy}) rotate(${st.rot}) scale(${base*c.flip} ${base}) translate(${-(b.minx+bw/2)} ${-(b.miny+bh/2)})">${parts}${overlay}</g>`;
     if(c.bubble&&c.dialog){
       all+=`<g transform="translate(${cx} ${cy-bh*base/2-56})"><rect x="-150" y="-34" width="300" height="52" rx="18" fill="#ffffff"/><path d="M-14 16 L4 38 L22 16 Z" fill="#ffffff"/><text text-anchor="middle" y="2" font-size="21" font-weight="600" fill="#111" font-family="system-ui">${c.dialog.replace(/[<>&]/g,'')}</text></g>`;
     }
@@ -481,23 +468,53 @@ function renderFrame(t){
    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="100%" height="100%">`+
    bgSVG()+propSVG()+
    `<g transform="translate(${W/2+camX} ${H/2+camY}) scale(${camZ}) translate(${-W/2} ${-H/2})">${all}</g></svg>`;
-  drawKfBar(t);
+  drawTimeline(t);
 }
-function drawKfBar(t){
-  const bar=$('kfBar');const dur=sceneDur();
-  bar.innerHTML=CHARS.flatMap((c,ci)=>c.kfs.map(k=>
-    `<div class="kf" title="${c.name} ${k.t.toFixed(1)}s" style="left:calc(${(k.t/dur*100).toFixed(2)}% - 5px);opacity:${ci===SEL?1:0.35}"></div>`)).join('');
+function drawTimeline(t){
+  const dur=sceneDur(),frames=Math.round(dur*20);
+  let ruler='';
+  for(let f=0;f<=frames;f+=50)ruler+=`<span style="left:${f/frames*100}%">${f}</span>`;
+  $('ruler').innerHTML=ruler;
+  const bar=$('kfBar');
+  bar.querySelectorAll('.kf').forEach(e=>e.remove());
+  CHARS.forEach((c,ci)=>c.kfs.forEach(k=>{
+    const d=document.createElement('div');d.className='kf';
+    d.style.left=`calc(${k.t/dur*100}% - 5px)`;d.style.opacity=ci===SEL?1:0.35;
+    d.title=`${c.name} ${k.t.toFixed(1)}s`;bar.appendChild(d);}));
+  const tt=t%dur;
+  $('playhead').style.left=(tt/dur*100)+'%';
+  $('time').textContent=`${Math.round(tt*20)} / ${frames}`;
+}
+function boneSliders(){
+  const c=sel();if(!c)return;
+  $('boneSliders').innerHTML=BONES[boneTab].map(([key,label,min,max,unit])=>{
+    const step=(max-min)<=2?0.01:1;
+    return `<label class="sl">${label} <span class="v" id="bv_${key}">${(+c.pose[key]).toFixed(step<1?2:0)}${unit}</span>`+
+      `<input type="range" data-bone="${key}" min="${min}" max="${max}" step="${step}" value="${c.pose[key]}"></label>`;
+  }).join('');
+  document.querySelectorAll('#boneSliders input').forEach(inp=>{
+    inp.oninput=e=>{
+      const key=e.target.dataset.bone;c.pose[key]=parseFloat(e.target.value);
+      const unit=BONES[boneTab].find(b=>b[0]===key)[4];
+      $('bv_'+key).textContent=(+c.pose[key]).toFixed(parseFloat(e.target.step)<1?2:0)+unit;
+      renderFrame(currentT());
+    };});
 }
 function syncUI(){
   $('charList').innerHTML=CHARS.map((c,i)=>
-    `<button class="charBtn ${i===SEL?'on':''}" data-i="${i}">${c.name} — ${c.preset}</button>`).join('');
+    `<button class="charBtn ${i===SEL?'on':''}" data-i="${i}">${c.name}</button>`).join('');
   document.querySelectorAll('#charList button').forEach(b=>b.onclick=()=>{SEL=parseInt(b.dataset.i);syncUI();renderFrame(currentT());});
+  $('tracks').innerHTML=CHARS.map((c,i)=>
+    `<div class="track ${i===SEL?'on':''}" data-i="${i}"><span>${c.name}</span><span>${c.kfs.length} KF</span></div>`).join('')+
+    `<div class="track"><span>Efek</span><span>${PROP}</span></div>`;
+  document.querySelectorAll('#tracks .track[data-i]').forEach(el=>el.onclick=()=>{SEL=parseInt(el.dataset.i);syncUI();renderFrame(currentT());});
   const c=sel();if(!c)return;
   $('posX').value=c.x;$('posY').value=c.y;$('posS').value=Math.round(c.s*100);$('posR').value=c.rot;
+  $('posXv').textContent=c.x;$('posYv').textContent=c.y;
+  $('posSv').textContent=Math.round(c.s*100)+'%';$('posRv').textContent=c.rot+'°';
   $('dialog').value=c.dialog||'';
-  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p===c.preset));
-  document.querySelectorAll('#mouths button').forEach(b=>b.classList.toggle('on',parseInt(b.dataset.m)===c.mouth));
-  $('kfInfo').textContent=`${c.name}: ${c.kfs.length} keyframe. Gerakkan karakter, geser timeline, lalu tap + Keyframe.`;
+  document.querySelectorAll('#exprs button').forEach(b=>b.classList.toggle('on',b.dataset.e===c.expr));
+  boneSliders();
 }
 function currentT(){
   if(scrubT!==null)return scrubT;
@@ -508,103 +525,98 @@ function loop(){
   if(playing&&scrubT===null){
     renderFrame(t);
     $('scrub').value=Math.round((t%dur)/dur*1000);
-    $('time').textContent=(t%dur).toFixed(1)+'s / '+dur+'s';
   }
   requestAnimationFrame(loop);
 }
-let mouthTimer=setInterval(async()=>{
-  for(const c of CHARS){
-    let f=null;const t=currentT();
-    if(c.preset==='talk')f=[18,38,39,55,39,38][Math.floor(t*6)%6];
-    else if(c.preset==='fall'){const at=t%DUR.fall;f=at<2.4?[18,38,39,55][Math.floor(at*6)%4]:at<3.3?58:at<4.15?54:18;}
-    if(f!==null&&f!==c._mf){c._mf=f;const built=await buildCharacter(c.code,f);c.leaves=built.leaves;c.bounds=built.bounds;}
-  }
-},150);
 async function rebuildMouth(c){
-  const built=await buildCharacter(c.code,c.mouth||0);c.leaves=built.leaves;c.bounds=built.bounds;c._mf=c.mouth||0;
+  const built=await buildCharacter(c.code,c.mouth||0);c.leaves=built.leaves;c.bounds=built.bounds;
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  ['karakter','adegan','proyek'].forEach(k=>$('tab-'+k).style.display=k===b.dataset.tab?'block':'none');});
 $('toggleL').onclick=()=>$('panelL').classList.toggle('hideL');
 $('toggleR').onclick=()=>$('panelR').classList.toggle('hideR');
+$('modeRig').onclick=()=>{$('modeRig').classList.add('on');$('modeMotion').classList.remove('on');showBones=true;$('bonesBtn').classList.add('on');renderFrame(currentT());};
+$('modeMotion').onclick=()=>{$('modeMotion').classList.add('on');$('modeRig').classList.remove('on');showBones=false;$('bonesBtn').classList.remove('on');renderFrame(currentT());};
+$('bonesBtn').onclick=()=>{showBones=!showBones;$('bonesBtn').classList.toggle('on',showBones);renderFrame(currentT());};
+document.querySelectorAll('#boneTabs button').forEach(b=>b.onclick=()=>{
+  boneTab=b.dataset.b;
+  document.querySelectorAll('#boneTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  boneSliders();});
+$('poseReset').onclick=()=>{const c=sel();if(c){snapshot();c.pose={...POSE0};syncUI();renderFrame(currentT());}};
 $('addYerra').onclick=()=>addChar('Yerra',SAMPLE,-260);
 $('addMiya').onclick=()=>addChar('Miya',MIYA,260);
 $('importBtn').onclick=async()=>{
   const code=$('code').value.trim();if(!code)return;
-  const name=(code.split('|')[0]||'OC').slice(0,24)||'OC';
-  await addChar(name,code,0);};
+  await addChar((code.split('|')[0]||'OC').slice(0,24)||'OC',code,0);};
 $('dupBtn').onclick=async()=>{const c=sel();if(!c)return;snapshot();
-  const n=await makeChar(c.name+' 2',c.code,c.x+120);Object.assign(n,{y:c.y,s:c.s,rot:c.rot,flip:c.flip,preset:c.preset,mouth:c.mouth,dialog:c.dialog,kfs:JSON.parse(JSON.stringify(c.kfs))});
-  CHARS.push(n);SEL=CHARS.length-1;syncUI();renderFrame(currentT());};
+  const n=await makeChar(c.name+' 2',c.code,c.x+120);
+  Object.assign(n,{y:c.y,s:c.s,rot:c.rot,flip:c.flip,mouth:c.mouth,expr:c.expr,dialog:c.dialog,
+    pose:{...c.pose},kfs:JSON.parse(JSON.stringify(c.kfs))});
+  await rebuildMouth(n);CHARS.push(n);SEL=CHARS.length-1;syncUI();renderFrame(currentT());};
 $('delBtn').onclick=()=>{if(CHARS.length<=1)return;snapshot();CHARS.splice(SEL,1);SEL=0;syncUI();renderFrame(currentT());};
-[['posX','x',v=>v],['posY','y',v=>v],['posS','s',v=>v/100],['posR','rot',v=>v]].forEach(([id,key,fn])=>{
-  $(id).oninput=e=>{const c=sel();if(c){c[key]=fn(parseFloat(e.target.value));renderFrame(currentT());}};});
+[['posX','x','posXv',v=>v,v=>v],['posY','y','posYv',v=>v,v=>v],
+ ['posS','s','posSv',v=>v/100,v=>v+'%'],['posR','rot','posRv',v=>v,v=>v+'°']].forEach(([id,key,vid,fn,fmt])=>{
+  $(id).oninput=e=>{const c=sel();if(c){c[key]=fn(parseFloat(e.target.value));$(vid).textContent=fmt(e.target.value);renderFrame(currentT());}};});
 $('flipBtn').onclick=()=>{const c=sel();if(c){snapshot();c.flip*=-1;renderFrame(currentT());}};
-document.querySelectorAll('#presets button').forEach(b=>b.onclick=async()=>{
-  const c=sel();if(!c)return;snapshot();c.preset=b.dataset.p;
-  if(c.preset!=='talk'&&c.preset!=='fall')await rebuildMouth(c);
-  syncUI();renderFrame(currentT());});
-document.querySelectorAll('#mouths button').forEach(b=>b.onclick=async()=>{
-  const c=sel();if(!c)return;c.mouth=parseInt(b.dataset.m);
-  if(c.preset!=='talk'&&c.preset!=='fall')await rebuildMouth(c);
-  syncUI();renderFrame(currentT());});
+document.querySelectorAll('#exprs button').forEach(b=>b.onclick=async()=>{
+  const c=sel();if(!c)return;snapshot();c.expr=b.dataset.e;
+  const e=EXPR[c.expr];c.mouth=e.mouth;c.pose.eyeOpen=e.eyeOpen;c.pose.brow=e.brow;
+  await rebuildMouth(c);syncUI();renderFrame(currentT());});
 $('dialog').oninput=e=>{const c=sel();if(c){c.dialog=e.target.value;if(c.dialog)c.bubble=true;renderFrame(currentT());}};
 $('bubbleBtn').onclick=()=>{const c=sel();if(c){c.bubble=!c.bubble;renderFrame(currentT());}};
 document.querySelectorAll('#props button').forEach(b=>b.onclick=()=>{
-  PROP=b.dataset.prop;document.querySelectorAll('#props button').forEach(x=>x.classList.toggle('on',x===b));renderFrame(currentT());});
-['camZ','camX','camY'].forEach(id=>$(id).oninput=()=>renderFrame(currentT()));
+  PROP=b.dataset.prop;document.querySelectorAll('#props button').forEach(x=>x.classList.toggle('on',x===b));syncUI();renderFrame(currentT());});
+[['camZ','camZv',v=>v+'%'],['camX','camXv',v=>v],['camY','camYv',v=>v]].forEach(([id,vid,fmt])=>{
+  $(id).oninput=e=>{$(vid).textContent=fmt(e.target.value);renderFrame(currentT());};});
 $('bg').onchange=()=>renderFrame(currentT());
 $('sceneDur').onchange=()=>renderFrame(currentT());
 $('kfBtn').onclick=()=>{const c=sel();if(!c)return;snapshot();
   const t=currentT()%sceneDur();
   c.kfs=c.kfs.filter(k=>Math.abs(k.t-t)>0.15);
-  c.kfs.push({t,x:c.x,y:c.y,s:c.s,rot:c.rot});
+  c.kfs.push({t,x:c.x,y:c.y,s:c.s,rot:c.rot,pose:{...c.pose}});
   syncUI();renderFrame(currentT());
-  $('kfInfo').textContent=`Keyframe ${c.name} di ${t.toFixed(1)}s tersimpan (${c.kfs.length} total).`;};
+  $('status').textContent=`Keyframe ${c.name} di frame ${Math.round(t*20)} tersimpan (${c.kfs.length} total).`;};
 $('kfClear').onclick=()=>{const c=sel();if(c){snapshot();c.kfs=[];syncUI();renderFrame(currentT());}};
 $('playBtn').onclick=()=>{
   if(playing){tPause=currentT();playing=false;$('playBtn').textContent='Putar';}
   else{t0=performance.now()-tPause*1000;playing=true;scrubT=null;$('playBtn').textContent='Jeda';}};
 $('scrub').oninput=e=>{
   scrubT=e.target.value/1000*sceneDur();playing=false;$('playBtn').textContent='Putar';
-  $('time').textContent=scrubT.toFixed(1)+'s / '+sceneDur()+'s';renderFrame(scrubT);};
-// drag character on stage
+  renderFrame(scrubT);};
 let drag=null;
 $('stage').addEventListener('pointerdown',e=>{
   const r=$('stage').getBoundingClientRect();
   const sx=(e.clientX-r.left)/r.width*1280,sy=(e.clientY-r.top)/r.height*720;
   let best=-1,bd=1e9;
   CHARS.forEach((c,i)=>{const d=Math.hypot(640+c.x-sx,360+c.y-sy);if(d<bd){bd=d;best=i;}});
-  if(best>=0&&bd<320){SEL=best;drag={dx:sx-(640+sel().x),dy:sy-(360+sel().y)};syncUI();}
+  if(best>=0&&bd<340){SEL=best;drag={dx:sx-(640+sel().x),dy:sy-(360+sel().y)};syncUI();renderFrame(currentT());}
 });
 $('stage').addEventListener('pointermove',e=>{
   if(!drag)return;const r=$('stage').getBoundingClientRect();
   const sx=(e.clientX-r.left)/r.width*1280,sy=(e.clientY-r.top)/r.height*720;
   const c=sel();c.x=Math.round(sx-640-drag.dx);c.y=Math.round(sy-360-drag.dy);
-  $('posX').value=c.x;$('posY').value=c.y;renderFrame(currentT());
+  $('posX').value=c.x;$('posY').value=c.y;$('posXv').textContent=c.x;$('posYv').textContent=c.y;
+  renderFrame(currentT());
 });
 addEventListener('pointerup',()=>drag=null);
 function projectJSON(){
-  return JSON.stringify({chars:CHARS.map(c=>({name:c.name,code:c.code,x:c.x,y:c.y,s:c.s,rot:c.rot,flip:c.flip,preset:c.preset,mouth:c.mouth,dialog:c.dialog,bubble:c.bubble,kfs:c.kfs})),
+  return JSON.stringify({chars:CHARS.map(c=>({name:c.name,code:c.code,x:c.x,y:c.y,s:c.s,rot:c.rot,flip:c.flip,
+    mouth:c.mouth,expr:c.expr,dialog:c.dialog,bubble:c.bubble,pose:c.pose,kfs:c.kfs})),
     bg:$('bg').value,prop:PROP,camZ:$('camZ').value,camX:$('camX').value,camY:$('camY').value,dur:$('sceneDur').value});
 }
 async function loadProject(json){
   const pr=JSON.parse(json);CHARS=[];
-  for(const d of pr.chars){const c=await makeChar(d.name,d.code,d.x);Object.assign(c,d);await rebuildMouth(c);CHARS.push(c);}
-  $('bg').value=pr.bg||'#f7f3ec';PROP=pr.prop||'none';
-  $('camZ').value=pr.camZ||100;$('camX').value=pr.camX||0;$('camY').value=pr.camY||0;$('sceneDur').value=pr.dur||10;
+  for(const d of pr.chars){const c=await makeChar(d.name,d.code,d.x);
+    Object.assign(c,d);c.pose={...POSE0,...(d.pose||{})};await rebuildMouth(c);CHARS.push(c);}
+  $('bg').value=pr.bg||'grad-studio';PROP=pr.prop||'none';
+  $('camZ').value=pr.camZ||100;$('camX').value=pr.camX||0;$('camY').value=pr.camY||0;$('sceneDur').value=pr.dur||15;
+  document.querySelectorAll('#props button').forEach(x=>x.classList.toggle('on',x.dataset.prop===PROP));
   SEL=0;syncUI();renderFrame(currentT());
 }
-$('saveBtn').onclick=()=>{localStorage.setItem('gachaStudioProject',projectJSON());
+$('saveBtn').onclick=()=>{localStorage.setItem('gachaStudioProject2',projectJSON());
   $('status').textContent='Proyek tersimpan di HP ini.';};
-$('loadBtn').onclick=async()=>{const j=localStorage.getItem('gachaStudioProject');
+$('loadBtn').onclick=async()=>{const j=localStorage.getItem('gachaStudioProject2');
   if(j){await loadProject(j);$('status').textContent='Proyek dimuat.';}
   else $('status').textContent='Belum ada proyek tersimpan.';};
-$('undoBtn').onclick=async()=>{const j=undoStack.pop();if(!j)return;
-  const arr=JSON.parse(j);CHARS=[];
-  for(const d of arr){const c=await makeChar(d.name,d.code,d.x);Object.assign(c,d);CHARS.push(c);}
-  SEL=0;syncUI();renderFrame(currentT());};
+$('undoBtn').onclick=async()=>{const j=undoStack.pop();if(j)await loadProject(j);};
 function saveFile(name,mime,base64){
   if(window.AndroidBridge)AndroidBridge.saveFile(name,mime,base64);
   else{const a=document.createElement('a');a.href='data:'+mime+';base64,'+base64;a.download=name;a.click();}
@@ -645,15 +657,15 @@ $('updateBtn').onclick=()=>{if(window.AndroidBridge)AndroidBridge.checkUpdate();
 (async()=>{
   try{
     await loadPack();
-    const saved=localStorage.getItem('gachaStudioProject');
+    const saved=localStorage.getItem('gachaStudioProject2');
     if(saved){await loadProject(saved);}
     else{
-      const yerra=await makeChar('Yerra',SAMPLE,-260);yerra.preset='idle';
-      const miya=await makeChar('Miya',MIYA,260);miya.preset='wave';
+      const yerra=await makeChar('Yerra',SAMPLE,-260);
+      const miya=await makeChar('Miya',MIYA,260);
       miya.dialog='Halo! Aku sudah bisa bergerak!';miya.bubble=true;
-      CHARS=[yerra,miya];SEL=1;syncUI();
+      CHARS=[yerra,miya];SEL=0;syncUI();
     }
-    $('status').textContent='Studio siap. '+CHARS.length+' karakter di adegan, rig terpasang.';
+    $('status').textContent='Studio siap. Pilih karakter, gerakkan tulangnya di Kontrol Rig, lalu Tambah Keyframe.';
     renderFrame(0);loop();
   }catch(e){$('status').textContent='Gagal memuat asset: '+e.message;}
 })();
