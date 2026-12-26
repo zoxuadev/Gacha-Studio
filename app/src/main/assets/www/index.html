@@ -6,8 +6,17 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:#fff;font-family:system-ui,sans-serif;height:100vh;overflow:hidden}
 #app{display:flex;height:100vh}
-.panel{width:210px;background:#0a0a0a;border-right:1px solid #222;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
-.panel.right{border-right:none;border-left:1px solid #222;width:190px}
+.panel{width:176px;transition:margin .25s;background:#0a0a0a;border-right:1px solid #222;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.panel.right{border-right:none;border-left:1px solid #222;width:176px}
+.panel.hideL{margin-left:-176px}.panel.hideR{margin-right:-176px}
+#topbar{display:flex;align-items:center;gap:8px;background:#0a0a0a;border-bottom:1px solid #222;padding:6px 10px}
+#topbar .sp{flex:1}
+.tabs{display:flex;gap:4px}.tabs button{flex:1;padding:7px 2px;font-size:11px}
+label.sl{display:block;font-size:11px;color:#999;margin-top:4px}
+label.sl input{width:100%;accent-color:#ff4d6d}
+.charBtn{text-align:left}.charBtn.on{background:#ff4d6d;border-color:#ff4d6d;font-weight:700}
+#kfBar{position:relative;height:18px;background:#111;border-top:1px solid #222}
+.kf{position:absolute;top:3px;width:11px;height:11px;background:#ff4d6d;transform:rotate(45deg);cursor:pointer}
 h1{font-size:20px;letter-spacing:1px} h1 span{color:#ff4d6d}
 h2{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:6px}
 textarea{width:100%;height:86px;background:#161616;color:#ddd;border:1px solid #333;border-radius:8px;padding:7px;font-size:10px;resize:none}
@@ -28,34 +37,84 @@ select{background:#161616;color:#fff;border:1px solid #333;border-radius:8px;pad
 .ver{font-size:10px;color:#555;margin-top:auto}
 </style></head><body>
 <div id="app">
- <div class="panel">
-  <h1>Zo<span>Rig</span></h1>
+ <div class="panel" id="panelL">
+  <h1>Gacha <span>Studio</span></h1>
   <div id="status">Memuat asset…</div>
-  <h2>Kode OC</h2>
-  <textarea id="code" placeholder="Tempel kode offline OC Gacha Club di sini"></textarea>
-  <button class="big" id="importBtn">Impor + pasang rig</button>
-  <h2>Template OC</h2>
-  <div class="grid">
-   <button id="tplYerra">Yerra</button>
-   <button id="tplMiya">Miya</button>
+  <div class="tabs">
+   <button data-tab="karakter" class="on">Karakter</button>
+   <button data-tab="adegan">Adegan</button>
+   <button data-tab="proyek">Proyek</button>
   </div>
-  <h2>Dialog</h2>
-  <input type="text" id="dialog" placeholder="Tulis dialog…" value="Halo! Aku sudah bisa bergerak!">
-  <h2>Latar</h2>
-  <select id="bg"><option value="#f7f3ec">Krem</option><option value="#ffffff">Putih</option>
-   <option value="#111318">Gelap</option><option value="#bfe3ff">Langit</option><option value="#ffd6e8">Pink</option></select>
-  <div class="ver" id="ver">Gacha Studio v0.00.1</div>
+  <div id="tab-karakter">
+   <h2>Karakter di adegan</h2>
+   <div id="charList" style="display:flex;flex-direction:column;gap:6px"></div>
+   <div class="grid">
+    <button id="addYerra">+ Yerra</button>
+    <button id="addMiya">+ Miya</button>
+   </div>
+   <button id="dupBtn">Duplikat karakter</button>
+   <button id="delBtn">Hapus karakter</button>
+   <h2>Kode OC baru</h2>
+   <textarea id="code" placeholder="Tempel kode offline OC Gacha Club di sini"></textarea>
+   <button class="big" id="importBtn">Tambah dari kode</button>
+   <h2>Posisi karakter terpilih</h2>
+   <label class="sl">Geser X <input type="range" id="posX" min="-520" max="520" value="0"></label>
+   <label class="sl">Geser Y <input type="range" id="posY" min="-260" max="260" value="0"></label>
+   <label class="sl">Ukuran <input type="range" id="posS" min="40" max="220" value="100"></label>
+   <label class="sl">Putar <input type="range" id="posR" min="-45" max="45" value="0"></label>
+   <button id="flipBtn">Balik arah (flip)</button>
+   <div id="status2" style="font-size:11px;color:#999;line-height:1.45">Seret karakter langsung di canvas buat mindahin. Rig pivot+parenting terpasang otomatis.</div>
+  </div>
+  <div id="tab-adegan" style="display:none">
+   <h2>Latar</h2>
+   <select id="bg"><option value="#f7f3ec">Krem</option><option value="#ffffff">Putih</option>
+    <option value="#111318">Gelap</option><option value="#bfe3ff">Langit</option><option value="#ffd6e8">Pink</option>
+    <option value="grad-sunset">Senja (gradasi)</option><option value="grad-night">Malam (gradasi)</option>
+    <option value="grad-mint">Mint (gradasi)</option></select>
+   <h2>Properti</h2>
+   <div class="grid" id="props">
+    <button data-prop="none" class="on">Tidak ada</button><button data-prop="sun">Matahari</button>
+    <button data-prop="moon">Bulan</button><button data-prop="stars">Bintang</button>
+    <button data-prop="hearts">Hati</button><button data-prop="clouds">Awan</button>
+   </div>
+   <h2>Kamera</h2>
+   <label class="sl">Zoom <input type="range" id="camZ" min="60" max="220" value="100"></label>
+   <label class="sl">Geser kamera X <input type="range" id="camX" min="-400" max="400" value="0"></label>
+   <label class="sl">Geser kamera Y <input type="range" id="camY" min="-220" max="220" value="0"></label>
+   <h2>Durasi adegan</h2>
+   <select id="sceneDur"><option value="5">5 detik</option><option value="10" selected>10 detik</option><option value="15">15 detik</option></select>
+  </div>
+  <div id="tab-proyek" style="display:none">
+   <h2>Proyek</h2>
+   <button id="saveBtn" class="big">Simpan proyek</button>
+   <button id="loadBtn">Muat proyek tersimpan</button>
+   <button id="undoBtn">Urungkan (undo)</button>
+   <h2>Ekspor</h2>
+   <button id="pngBtn">Simpan PNG</button>
+   <button id="webmBtn">Rekam video adegan</button>
+   <h2>Aplikasi</h2>
+   <button id="updateBtn">Cek update</button>
+   <div class="ver" id="ver">Gacha Studio v0.00.1</div>
+  </div>
  </div>
  <div id="stageWrap">
+  <div id="topbar">
+   <button id="toggleL">Panel kiri</button>
+   <strong style="font-size:14px">Gacha Studio</strong>
+   <span class="sp"></span>
+   <button id="kfBtn" class="big">+ Keyframe</button>
+   <button id="toggleR">Panel kanan</button>
+  </div>
   <div id="stage" style="position:relative"><div id="bubble"></div><div id="svgHost" style="width:100%;height:100%"></div></div>
+  <div id="kfBar"></div>
   <div id="bar">
-   <button id="playBtn" style="width:52px">⏸</button>
+   <button id="playBtn" style="width:52px">Jeda</button>
    <input type="range" id="scrub" min="0" max="1000" value="0">
    <span id="time" style="font-size:12px;color:#999">0.0s</span>
   </div>
  </div>
- <div class="panel right">
-  <h2>Gerakan</h2>
+ <div class="panel right" id="panelR">
+  <h2>Gerakan karakter terpilih</h2>
   <div class="grid" id="presets">
    <button data-p="idle" class="on">Idle</button><button data-p="talk">Bicara</button>
    <button data-p="run">Lari</button><button data-p="fall">Lari+Jatuh</button>
@@ -67,13 +126,12 @@ select{background:#161616;color:#fff;border:1px solid #333;border-radius:8px;pad
    <button data-m="55">Terbuka</button><button data-m="58">Kaget O</button>
    <button data-m="54">Lebar</button><button data-m="18">Wavy</button>
   </div>
-  <h2>Ekspor</h2>
-  <button id="pngBtn">Simpan PNG</button>
-  <button id="webmBtn">Rekam video 5 dtk</button>
-  <h2>Aplikasi</h2>
-  <button id="updateBtn">Cek update</button>
-  <div id="status2" style="font-size:11px;color:#999;line-height:1.45">
-   Rig otomatis: pivot di sendi + parenting, rambut lentur, kedip otomatis.</div>
+  <h2>Dialog karakter terpilih</h2>
+  <input type="text" id="dialog" placeholder="Tulis dialog…">
+  <button id="bubbleBtn">Tampilkan bubble</button>
+  <h2>Keyframe</h2>
+  <div id="kfInfo" style="font-size:11px;color:#999;line-height:1.5">Gerakkan karakter, geser timeline, lalu tap + Keyframe. Posisi di antara keyframe bergerak halus sendiri.</div>
+  <button id="kfClear">Hapus keyframe karakter ini</button>
  </div>
 </div>
 <script>
@@ -267,7 +325,7 @@ async function buildCharacter(codeText,mouthFrame){
   return{leaves:out,bounds:{minx:Math.min(...xs),maxx:Math.max(...xs),
           miny:Math.min(...ys),maxy:Math.max(...ys)}};
 }
-function animExtra(path,t){
+function animExtra(path,t,preset){
   const dur=DUR[preset];const at=t%dur;
   let run=0,fall=0,recover=0,swing=0,gx=0,gy=0,lean=0,squash=1,wave=0,jump=0;
   if(preset==='run'||preset==='fall'){
@@ -327,7 +385,7 @@ function animExtra(path,t){
   if(path.includes('.eye2.'))extra=chain(extra,scaleY(blink,-187));
   return{extra,run,fall,recover,settle,at};
 }
-function hairBend(t){
+function hairBend(t,preset){
   const dur=DUR[preset],at=t%dur;
   if(preset!=='run'&&preset!=='fall'&&preset!=='jump')return{x:3*Math.sin(2*Math.PI*t/4-0.75),y:0};
   const rt=preset==='run'?at+0.6:at;
@@ -339,102 +397,214 @@ function hairBend(t){
   return{x:-26*run-34*fall*(1-recover)+16*settle+7*Math.sin(rt*7.2-1.25)*run,
           y:-10*run-30*fall*(1-recover)+8*Math.abs(settle)-16*jump};
 }
-function renderFrame(t){
-  if(!LEAVES.length)return;
-  const W=1280,H=720,pad=preset==='fall'?105:55;
-  const b=BOUNDS,bw=b.maxx-b.minx,bh=b.maxy-b.miny;
-  const scale=Math.min((W-2*pad)/bw,(H-2*pad)/bh);
-  const tx=(W-bw*scale)/2-b.minx*scale,ty=(H-bh*scale)/2-b.miny*scale;
-  const bend=hairBend(t);
-  let parts='';
-  for(const leaf of LEAVES){
-    const{extra}=animExtra(leaf.path,t);
-    const am=compose(extra,leaf.m);
-    const g=`<g transform="matrix(${am.a} ${am.b} ${am.c} ${am.d} ${am.tx} ${am.ty})">${leaf.inner}</g>`;
-    if(/\.(fronthair|rearhair|ahoge|ponytail|backhair)\./.test(leaf.path)){
-      const bands=7,y0=-282,y1=-100;
-      for(let bi=0;bi<bands;bi++){
-        const by0=y0+(y1-y0)*bi/bands,by1=y0+(y1-y0)*(bi+1)/bands,f=(bi+0.5)/bands;
-        const cid=`hc_${leaf.uid}_${bi}`;
-        parts+=`<clipPath id="${cid}"><rect x="-220" y="${by0-1}" width="440" height="${by1-by0+2}"/></clipPath>`+
-          `<g clip-path="url(#${cid})" transform="translate(${bend.x*f*f} ${bend.y*f*f})">${g}</g>`;
-      }
-    }else parts+=g;
+let CHARS=[],SEL=0,PROP='none',undoStack=[];
+const sceneDur=()=>parseFloat($('sceneDur').value);
+const sel=()=>CHARS[SEL];
+function snapshot(){undoStack.push(JSON.stringify(CHARS.map(c=>({...c,leaves:undefined,bounds:undefined}))));if(undoStack.length>30)undoStack.shift();}
+async function makeChar(name,code,x){
+  const built=await buildCharacter(code,0);
+  return{name,code,leaves:built.leaves,bounds:built.bounds,x:x||0,y:0,s:1,rot:0,flip:1,
+    preset:'idle',mouth:0,dialog:'',bubble:false,kfs:[]};
+}
+async function addChar(name,code,x){
+  snapshot();
+  const c=await makeChar(name,code,x);
+  CHARS.push(c);SEL=CHARS.length-1;syncUI();renderFrame(currentT());
+  $('status').textContent=`${name} masuk adegan, ${c.leaves.length} potongan, rig terpasang.`;
+  return c;
+}
+function kfPose(c,t){
+  if(!c.kfs.length)return{x:c.x,y:c.y,s:c.s,rot:c.rot};
+  const k=[...c.kfs].sort((a,b)=>a.t-b.t);
+  if(t<=k[0].t)return k[0];
+  if(t>=k[k.length-1].t)return k[k.length-1];
+  for(let i=0;i<k.length-1;i++){
+    if(t>=k[i].t&&t<=k[i+1].t){
+      const f=(t-k[i].t)/Math.max(0.001,k[i+1].t-k[i].t),e=f*f*(3-2*f);
+      return{x:k[i].x+(k[i+1].x-k[i].x)*e,y:k[i].y+(k[i+1].y-k[i].y)*e,
+             s:k[i].s+(k[i+1].s-k[i].s)*e,rot:k[i].rot+(k[i+1].rot-k[i].rot)*e};
+    }
   }
-  const ground=(preset==='run'||preset==='fall'||preset==='jump')
-    ?`<ellipse cx="640" cy="${ty+18*scale}" rx="430" ry="26" fill="#00000018"/><rect x="0" y="${ty+8*scale}" width="1280" height="4" fill="#00000022"/>`:'';
+  return k[k.length-1];
+}
+function propSVG(){
+  if(PROP==='sun')return `<circle cx="1130" cy="110" r="58" fill="#ffd23f"/><circle cx="1130" cy="110" r="82" fill="#ffd23f33"/>`;
+  if(PROP==='moon')return `<path d="M1160 45a72 72 0 1 0 55 118a86 86 0 0 1-55-118z" fill="#f5f0d8"/>`;
+  if(PROP==='stars'){let o='';for(let i=0;i<42;i++){const x=(i*173)%1280,y=(i*97)%430+24,r=3+(i%4)*2;
+    o+=`<path d="M${x} ${y-r} L${x+r*0.35} ${y-r*0.35} L${x+r} ${y} L${x+r*0.35} ${y+r*0.35} L${x} ${y+r} L${x-r*0.35} ${y+r*0.35} L${x-r} ${y} L${x-r*0.35} ${y-r*0.35} Z" fill="#ffffffcc"/>`;}return o;}
+  if(PROP==='hearts'){let o='';for(let i=0;i<14;i++){const x=90+(i*211)%1100,y=80+(i*131)%360,s=0.7+(i%3)*0.35;
+    o+=`<path transform="translate(${x} ${y}) scale(${s})" d="M0 18 C-34 -12 -14 -42 0 -22 C14 -42 34 -12 0 18Z" fill="#ff4d6d99"/>`;}return o;}
+  if(PROP==='clouds'){let o='';for(let i=0;i<6;i++){const x=120+(i*257)%1080,y=70+(i*89)%240;
+    o+=`<g fill="#ffffffd9"><ellipse cx="${x}" cy="${y}" rx="86" ry="34"/><ellipse cx="${x-48}" cy="${y+10}" rx="58" ry="26"/><ellipse cx="${x+52}" cy="${y+10}" rx="62" ry="27"/></g>`;}return o;}
+  return '';
+}
+function bgSVG(){
+  const v=$('bg').value;
+  const grads={'grad-sunset':['#2b1055','#ff7e5f'],'grad-night':['#0b1026','#274b73'],'grad-mint':['#d9f7e8','#7fd8be']};
+  if(grads[v])return `<defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${grads[v][0]}"/><stop offset="1" stop-color="${grads[v][1]}"/></linearGradient></defs><rect width="1280" height="720" fill="url(#bgG)"/>`;
+  return `<rect width="1280" height="720" fill="${v}"/>`;
+}
+function renderFrame(t){
+  if(!CHARS.length)return;
+  const W=1280,H=720;
+  const camZ=parseFloat($('camZ').value)/100,camX=parseFloat($('camX').value),camY=parseFloat($('camY').value);
+  let all='';
+  CHARS.forEach((c,ci)=>{
+    const pose=kfPose(c,t%DUR[c.preset]===t?t:t%sceneDur());
+    const b=c.bounds,bw=b.maxx-b.minx,bh=b.maxy-b.miny;
+    const base=Math.min((W-160)/bw,(H-110)/bh)*0.92*pose.s;
+    const cx=W/2+pose.x,cy=H/2+pose.y;
+    const bend=hairBend(t,c.preset);
+    let parts='';
+    for(const leaf of c.leaves){
+      const{extra}=animExtra(leaf.path,t,c.preset);
+      const am=compose(extra,leaf.m);
+      const g=`<g transform="matrix(${am.a} ${am.b} ${am.c} ${am.d} ${am.tx} ${am.ty})">${leaf.inner}</g>`;
+      if(/\.(fronthair|rearhair|ahoge|ponytail|backhair)\./.test(leaf.path)){
+        const bands=7,y0=-282,y1=-100;
+        for(let bi=0;bi<bands;bi++){
+          const by0=y0+(y1-y0)*bi/bands,by1=y0+(y1-y0)*(bi+1)/bands,f=(bi+0.5)/bands;
+          const cid=`hc_${ci}_${leaf.uid}_${bi}`;
+          parts+=`<clipPath id="${cid}"><rect x="-220" y="${by0-1}" width="440" height="${by1-by0+2}"/></clipPath>`+
+            `<g clip-path="url(#${cid})" transform="translate(${bend.x*f*f} ${bend.y*f*f})">${g}</g>`;
+        }
+      }else parts+=g;
+    }
+    const ground=`<ellipse cx="0" cy="${(b.maxy+14)*base}" rx="${bw*base*0.62}" ry="20" fill="#00000018"/>`;
+    all+=`<g data-char="${ci}" transform="translate(${cx} ${cy}) rotate(${pose.rot}) scale(${base*c.flip} ${base}) translate(${-(b.minx+bw/2)} ${-(b.miny+bh/2)})">${parts}</g>`+
+      `<g transform="translate(${cx} ${cy+bh*base/2})">${ground.replace(`cy="${(b.maxy+14)*base}"`,'cy="16"')}</g>`;
+    if(c.bubble&&c.dialog){
+      all+=`<g transform="translate(${cx} ${cy-bh*base/2-56})"><rect x="-150" y="-34" width="300" height="52" rx="18" fill="#ffffff"/><path d="M-14 16 L4 38 L22 16 Z" fill="#ffffff"/><text text-anchor="middle" y="2" font-size="21" font-weight="600" fill="#111" font-family="system-ui">${c.dialog.replace(/[<>&]/g,'')}</text></g>`;
+    }
+  });
   $('svgHost').innerHTML=
    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="100%" height="100%">`+
-   `<rect width="${W}" height="${H}" fill="${$('bg').value}"/>${ground}`+
-   `<g transform="matrix(${scale} 0 0 ${scale} ${tx} ${ty})">${parts}</g></svg>`;
-  $('bubble').style.display=preset==='talk'&&$('dialog').value?'block':'none';
-  $('bubble').textContent=$('dialog').value;
+   bgSVG()+propSVG()+
+   `<g transform="translate(${W/2+camX} ${H/2+camY}) scale(${camZ}) translate(${-W/2} ${-H/2})">${all}</g></svg>`;
+  drawKfBar(t);
 }
-let currentCode=SAMPLE,talkTimer=null;
-async function importCode(code){
-  $('status').textContent='Menyusun OC + memasang rig…';
-  try{
-    const built=await buildCharacter(code,mouthOverride||0);
-    LEAVES=built.leaves;BOUNDS=built.bounds;currentCode=code;
-    localStorage.setItem('zorigCode',code);
-    $('status').textContent=`OC siap, ${LEAVES.length} potongan, rig pivot+parenting terpasang.`;
-    renderFrame(currentT());
-  }catch(e){$('status').textContent='Gagal: '+e.message;}
+function drawKfBar(t){
+  const bar=$('kfBar');const dur=sceneDur();
+  bar.innerHTML=CHARS.flatMap((c,ci)=>c.kfs.map(k=>
+    `<div class="kf" title="${c.name} ${k.t.toFixed(1)}s" style="left:calc(${(k.t/dur*100).toFixed(2)}% - 5px);opacity:${ci===SEL?1:0.35}"></div>`)).join('');
+}
+function syncUI(){
+  $('charList').innerHTML=CHARS.map((c,i)=>
+    `<button class="charBtn ${i===SEL?'on':''}" data-i="${i}">${c.name} — ${c.preset}</button>`).join('');
+  document.querySelectorAll('#charList button').forEach(b=>b.onclick=()=>{SEL=parseInt(b.dataset.i);syncUI();renderFrame(currentT());});
+  const c=sel();if(!c)return;
+  $('posX').value=c.x;$('posY').value=c.y;$('posS').value=Math.round(c.s*100);$('posR').value=c.rot;
+  $('dialog').value=c.dialog||'';
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p===c.preset));
+  document.querySelectorAll('#mouths button').forEach(b=>b.classList.toggle('on',parseInt(b.dataset.m)===c.mouth));
+  $('kfInfo').textContent=`${c.name}: ${c.kfs.length} keyframe. Gerakkan karakter, geser timeline, lalu tap + Keyframe.`;
 }
 function currentT(){
   if(scrubT!==null)return scrubT;
   return playing?(performance.now()-t0)/1000:tPause;
 }
 function loop(){
-  const t=currentT(),dur=DUR[preset];
+  const t=currentT(),dur=sceneDur();
   if(playing&&scrubT===null){
     renderFrame(t);
     $('scrub').value=Math.round((t%dur)/dur*1000);
-    $('time').textContent=(t%dur).toFixed(1)+'s';
+    $('time').textContent=(t%dur).toFixed(1)+'s / '+dur+'s';
   }
   requestAnimationFrame(loop);
 }
-async function setPreset(p){
-  preset=p;t0=performance.now();tPause=0;scrubT=null;playing=true;$('playBtn').textContent='⏸';
-  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
-  clearInterval(talkTimer);
-  if(p==='talk'){
-    const frames=[18,38,39,55,39,38];let i=0;
-    talkTimer=setInterval(async()=>{
-      const built=await buildCharacter(currentCode,frames[i++%frames.length]);
-      LEAVES=built.leaves;BOUNDS=built.bounds;renderFrame(currentT());
-    },150);
-  }else if(p==='fall'){
-    // mouth: talk while running, O while falling, wide on landing
-    let last=0;
-    talkTimer=setInterval(async()=>{
-      const at=currentT()%DUR.fall;
-      const f=at<2.4?[18,38,39,55][Math.floor(at*6)%4]:at<3.3?58:at<4.15?54:18;
-      if(f!==last){last=f;
-        const built=await buildCharacter(currentCode,f);
-        LEAVES=built.leaves;BOUNDS=built.bounds;}
-    },120);
-  }else{
-    const built=await buildCharacter(currentCode,mouthOverride||0);
-    LEAVES=built.leaves;BOUNDS=built.bounds;renderFrame(currentT());
+let mouthTimer=setInterval(async()=>{
+  for(const c of CHARS){
+    let f=null;const t=currentT();
+    if(c.preset==='talk')f=[18,38,39,55,39,38][Math.floor(t*6)%6];
+    else if(c.preset==='fall'){const at=t%DUR.fall;f=at<2.4?[18,38,39,55][Math.floor(at*6)%4]:at<3.3?58:at<4.15?54:18;}
+    if(f!==null&&f!==c._mf){c._mf=f;const built=await buildCharacter(c.code,f);c.leaves=built.leaves;c.bounds=built.bounds;}
   }
+},150);
+async function rebuildMouth(c){
+  const built=await buildCharacter(c.code,c.mouth||0);c.leaves=built.leaves;c.bounds=built.bounds;c._mf=c.mouth||0;
 }
-$('importBtn').onclick=()=>importCode($('code').value);
-$('tplYerra').onclick=()=>{$('code').value=SAMPLE;importCode(SAMPLE);};
-$('tplMiya').onclick=()=>{$('code').value=MIYA;importCode(MIYA);};
-document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>setPreset(b.dataset.p));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['karakter','adegan','proyek'].forEach(k=>$('tab-'+k).style.display=k===b.dataset.tab?'block':'none');});
+$('toggleL').onclick=()=>$('panelL').classList.toggle('hideL');
+$('toggleR').onclick=()=>$('panelR').classList.toggle('hideR');
+$('addYerra').onclick=()=>addChar('Yerra',SAMPLE,-260);
+$('addMiya').onclick=()=>addChar('Miya',MIYA,260);
+$('importBtn').onclick=async()=>{
+  const code=$('code').value.trim();if(!code)return;
+  const name=(code.split('|')[0]||'OC').slice(0,24)||'OC';
+  await addChar(name,code,0);};
+$('dupBtn').onclick=async()=>{const c=sel();if(!c)return;snapshot();
+  const n=await makeChar(c.name+' 2',c.code,c.x+120);Object.assign(n,{y:c.y,s:c.s,rot:c.rot,flip:c.flip,preset:c.preset,mouth:c.mouth,dialog:c.dialog,kfs:JSON.parse(JSON.stringify(c.kfs))});
+  CHARS.push(n);SEL=CHARS.length-1;syncUI();renderFrame(currentT());};
+$('delBtn').onclick=()=>{if(CHARS.length<=1)return;snapshot();CHARS.splice(SEL,1);SEL=0;syncUI();renderFrame(currentT());};
+[['posX','x',v=>v],['posY','y',v=>v],['posS','s',v=>v/100],['posR','rot',v=>v]].forEach(([id,key,fn])=>{
+  $(id).oninput=e=>{const c=sel();if(c){c[key]=fn(parseFloat(e.target.value));renderFrame(currentT());}};});
+$('flipBtn').onclick=()=>{const c=sel();if(c){snapshot();c.flip*=-1;renderFrame(currentT());}};
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=async()=>{
+  const c=sel();if(!c)return;snapshot();c.preset=b.dataset.p;
+  if(c.preset!=='talk'&&c.preset!=='fall')await rebuildMouth(c);
+  syncUI();renderFrame(currentT());});
 document.querySelectorAll('#mouths button').forEach(b=>b.onclick=async()=>{
-  mouthOverride=parseInt(b.dataset.m);
-  document.querySelectorAll('#mouths button').forEach(x=>x.classList.toggle('on',x===b));
-  if(preset!=='talk'&&preset!=='fall')importCode(currentCode);});
-$('playBtn').onclick=()=>{
-  if(playing){tPause=currentT();playing=false;$('playBtn').textContent='▶';}
-  else{t0=performance.now()-tPause*1000;playing=true;scrubT=null;$('playBtn').textContent='⏸';}};
-$('scrub').oninput=e=>{
-  scrubT=e.target.value/1000*DUR[preset];playing=false;$('playBtn').textContent='▶';
-  $('time').textContent=scrubT.toFixed(1)+'s';renderFrame(scrubT);};
+  const c=sel();if(!c)return;c.mouth=parseInt(b.dataset.m);
+  if(c.preset!=='talk'&&c.preset!=='fall')await rebuildMouth(c);
+  syncUI();renderFrame(currentT());});
+$('dialog').oninput=e=>{const c=sel();if(c){c.dialog=e.target.value;if(c.dialog)c.bubble=true;renderFrame(currentT());}};
+$('bubbleBtn').onclick=()=>{const c=sel();if(c){c.bubble=!c.bubble;renderFrame(currentT());}};
+document.querySelectorAll('#props button').forEach(b=>b.onclick=()=>{
+  PROP=b.dataset.prop;document.querySelectorAll('#props button').forEach(x=>x.classList.toggle('on',x===b));renderFrame(currentT());});
+['camZ','camX','camY'].forEach(id=>$(id).oninput=()=>renderFrame(currentT()));
 $('bg').onchange=()=>renderFrame(currentT());
-$('dialog').oninput=()=>renderFrame(currentT());
+$('sceneDur').onchange=()=>renderFrame(currentT());
+$('kfBtn').onclick=()=>{const c=sel();if(!c)return;snapshot();
+  const t=currentT()%sceneDur();
+  c.kfs=c.kfs.filter(k=>Math.abs(k.t-t)>0.15);
+  c.kfs.push({t,x:c.x,y:c.y,s:c.s,rot:c.rot});
+  syncUI();renderFrame(currentT());
+  $('kfInfo').textContent=`Keyframe ${c.name} di ${t.toFixed(1)}s tersimpan (${c.kfs.length} total).`;};
+$('kfClear').onclick=()=>{const c=sel();if(c){snapshot();c.kfs=[];syncUI();renderFrame(currentT());}};
+$('playBtn').onclick=()=>{
+  if(playing){tPause=currentT();playing=false;$('playBtn').textContent='Putar';}
+  else{t0=performance.now()-tPause*1000;playing=true;scrubT=null;$('playBtn').textContent='Jeda';}};
+$('scrub').oninput=e=>{
+  scrubT=e.target.value/1000*sceneDur();playing=false;$('playBtn').textContent='Putar';
+  $('time').textContent=scrubT.toFixed(1)+'s / '+sceneDur()+'s';renderFrame(scrubT);};
+// drag character on stage
+let drag=null;
+$('stage').addEventListener('pointerdown',e=>{
+  const r=$('stage').getBoundingClientRect();
+  const sx=(e.clientX-r.left)/r.width*1280,sy=(e.clientY-r.top)/r.height*720;
+  let best=-1,bd=1e9;
+  CHARS.forEach((c,i)=>{const d=Math.hypot(640+c.x-sx,360+c.y-sy);if(d<bd){bd=d;best=i;}});
+  if(best>=0&&bd<320){SEL=best;drag={dx:sx-(640+sel().x),dy:sy-(360+sel().y)};syncUI();}
+});
+$('stage').addEventListener('pointermove',e=>{
+  if(!drag)return;const r=$('stage').getBoundingClientRect();
+  const sx=(e.clientX-r.left)/r.width*1280,sy=(e.clientY-r.top)/r.height*720;
+  const c=sel();c.x=Math.round(sx-640-drag.dx);c.y=Math.round(sy-360-drag.dy);
+  $('posX').value=c.x;$('posY').value=c.y;renderFrame(currentT());
+});
+addEventListener('pointerup',()=>drag=null);
+function projectJSON(){
+  return JSON.stringify({chars:CHARS.map(c=>({name:c.name,code:c.code,x:c.x,y:c.y,s:c.s,rot:c.rot,flip:c.flip,preset:c.preset,mouth:c.mouth,dialog:c.dialog,bubble:c.bubble,kfs:c.kfs})),
+    bg:$('bg').value,prop:PROP,camZ:$('camZ').value,camX:$('camX').value,camY:$('camY').value,dur:$('sceneDur').value});
+}
+async function loadProject(json){
+  const pr=JSON.parse(json);CHARS=[];
+  for(const d of pr.chars){const c=await makeChar(d.name,d.code,d.x);Object.assign(c,d);await rebuildMouth(c);CHARS.push(c);}
+  $('bg').value=pr.bg||'#f7f3ec';PROP=pr.prop||'none';
+  $('camZ').value=pr.camZ||100;$('camX').value=pr.camX||0;$('camY').value=pr.camY||0;$('sceneDur').value=pr.dur||10;
+  SEL=0;syncUI();renderFrame(currentT());
+}
+$('saveBtn').onclick=()=>{localStorage.setItem('gachaStudioProject',projectJSON());
+  $('status').textContent='Proyek tersimpan di HP ini.';};
+$('loadBtn').onclick=async()=>{const j=localStorage.getItem('gachaStudioProject');
+  if(j){await loadProject(j);$('status').textContent='Proyek dimuat.';}
+  else $('status').textContent='Belum ada proyek tersimpan.';};
+$('undoBtn').onclick=async()=>{const j=undoStack.pop();if(!j)return;
+  const arr=JSON.parse(j);CHARS=[];
+  for(const d of arr){const c=await makeChar(d.name,d.code,d.x);Object.assign(c,d);CHARS.push(c);}
+  SEL=0;syncUI();renderFrame(currentT());};
 function saveFile(name,mime,base64){
   if(window.AndroidBridge)AndroidBridge.saveFile(name,mime,base64);
   else{const a=document.createElement('a');a.href='data:'+mime+';base64,'+base64;a.download=name;a.click();}
@@ -446,11 +616,11 @@ $('pngBtn').onclick=()=>{
   img.onload=()=>{
     const c=document.createElement('canvas');c.width=1280;c.height=720;
     c.getContext('2d').drawImage(img,0,0,1280,720);
-    saveFile('zorig.png','image/png',c.toDataURL('image/png').split(',')[1]);
-    $('status2').textContent='PNG disimpan ke Download.';};
+    saveFile('gacha-studio.png','image/png',c.toDataURL('image/png').split(',')[1]);
+    $('status').textContent='PNG disimpan ke Download.';};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);};
 $('webmBtn').onclick=async()=>{
-  $('status2').textContent='Merekam 5 detik…';
+  const dur=sceneDur();$('status').textContent='Merekam adegan '+dur+' detik…';
   const c=document.createElement('canvas');c.width=1280;c.height=720;
   const ctx=c.getContext('2d');
   const rec=new MediaRecorder(c.captureStream(30),{mimeType:'video/webm'});
@@ -458,8 +628,9 @@ $('webmBtn').onclick=async()=>{
   rec.onstop=async()=>{
     const buf=new Uint8Array(await new Blob(chunks).arrayBuffer());
     let bin='';for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode(...buf.subarray(i,i+8192));
-    saveFile('zorig.webm','video/webm',btoa(bin));
-    $('status2').textContent='Video disimpan ke Download.';};
+    saveFile('gacha-studio.webm','video/webm',btoa(bin));
+    $('status').textContent='Video disimpan ke Download.';};
+  scrubT=null;playing=true;t0=performance.now();$('playBtn').textContent='Jeda';
   rec.start();
   const start=performance.now();
   (function draw(){
@@ -468,16 +639,22 @@ $('webmBtn').onclick=async()=>{
     const img=new Image();
     img.onload=()=>ctx.drawImage(img,0,0,1280,720);
     img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
-    if(performance.now()-start<5000)requestAnimationFrame(draw);else rec.stop();
+    if(performance.now()-start<dur*1000)requestAnimationFrame(draw);else rec.stop();
   })();};
 $('updateBtn').onclick=()=>{if(window.AndroidBridge)AndroidBridge.checkUpdate();};
 (async()=>{
   try{
     await loadPack();
-    const saved=localStorage.getItem('zorigCode');
-    $('code').value=saved||SAMPLE;
-    await importCode(saved||SAMPLE);
-    loop();
+    const saved=localStorage.getItem('gachaStudioProject');
+    if(saved){await loadProject(saved);}
+    else{
+      const yerra=await makeChar('Yerra',SAMPLE,-260);yerra.preset='idle';
+      const miya=await makeChar('Miya',MIYA,260);miya.preset='wave';
+      miya.dialog='Halo! Aku sudah bisa bergerak!';miya.bubble=true;
+      CHARS=[yerra,miya];SEL=1;syncUI();
+    }
+    $('status').textContent='Studio siap. '+CHARS.length+' karakter di adegan, rig terpasang.';
+    renderFrame(0);loop();
   }catch(e){$('status').textContent='Gagal memuat asset: '+e.message;}
 })();
 </script></body></html>

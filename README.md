@@ -12,8 +12,14 @@ appears already rigged and ready to animate. No manual bone setup.
 - **Flexible hair rig**: hair tips lag behind while running and lift while falling
 - **Original mouth assets** for talking, plus automatic blinking
 - **Motion presets**: Idle, Talk, Run, Run + Fall, Wave, Jump
-- **Built-in OC templates** (Yerra and Miya), speech bubbles, background
-  switching, and a timeline scrubber
+- **Multi-character scenes**: add, duplicate, delete, drag characters directly
+  on the canvas, flip, scale and rotate each one
+- **Keyframe timeline**: place keyframes and positions interpolate smoothly
+  between them, with markers on the timeline bar
+- **Camera** zoom and pan, gradient backgrounds, and drawn props
+  (sun, moon, stars, hearts, clouds)
+- **Project save/load** on the device, plus undo
+- **Built-in OC templates** (Yerra and Miya) and per-character speech bubbles
 - **Export** to PNG and video recording
 - **In-app updates**: the asset pack is stored on the device once, so later
   updates are small core APKs
