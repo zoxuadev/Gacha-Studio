@@ -1,0 +1,4 @@
+*.apk
+*.keystore
+pack.zip
+build/

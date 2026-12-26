@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Gacha Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;font-family:system-ui,sans-serif;height:100vh;overflow:hidden}
+#app{display:flex;height:100vh}
+.panel{width:210px;background:#0a0a0a;border-right:1px solid #222;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.panel.right{border-right:none;border-left:1px solid #222;width:190px}
+h1{font-size:20px;letter-spacing:1px} h1 span{color:#ff4d6d}
+h2{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+textarea{width:100%;height:86px;background:#161616;color:#ddd;border:1px solid #333;border-radius:8px;padding:7px;font-size:10px;resize:none}
+button{background:#1c1c1c;color:#fff;border:1px solid #333;border-radius:8px;padding:9px 6px;font-size:13px;cursor:pointer}
+button:active{background:#2c2c2c} button.on{background:#ff4d6d;border-color:#ff4d6d;font-weight:700}
+button.big{background:#ff4d6d;border-color:#ff4d6d;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#stageWrap{flex:1;display:flex;flex-direction:column;background:#050505}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage svg{width:100%;height:100%}
+#bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0a0a0a;border-top:1px solid #222}
+#bar input[type=range]{flex:1;accent-color:#ff4d6d}
+#status{font-size:11px;color:#999;line-height:1.45}
+#bubble{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#fff;color:#111;
+ padding:8px 16px;border-radius:16px;font-size:15px;font-weight:600;display:none;max-width:70%}
+input[type=text]{width:100%;background:#161616;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;font-size:13px}
+select{background:#161616;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;width:100%}
+.ver{font-size:10px;color:#555;margin-top:auto}
+</style></head><body>
+<div id="app">
+ <div class="panel">
+  <h1>Zo<span>Rig</span></h1>
+  <div id="status">Memuat asset…</div>
+  <h2>Kode OC</h2>
+  <textarea id="code" placeholder="Tempel kode offline OC Gacha Club di sini"></textarea>
+  <button class="big" id="importBtn">Impor + pasang rig</button>
+  <h2>Template OC</h2>
+  <div class="grid">
+   <button id="tplYerra">Yerra</button>
+   <button id="tplMiya">Miya</button>
+  </div>
+  <h2>Dialog</h2>
+  <input type="text" id="dialog" placeholder="Tulis dialog…" value="Halo! Aku sudah bisa bergerak!">
+  <h2>Latar</h2>
+  <select id="bg"><option value="#f7f3ec">Krem</option><option value="#ffffff">Putih</option>
+   <option value="#111318">Gelap</option><option value="#bfe3ff">Langit</option><option value="#ffd6e8">Pink</option></select>
+  <div class="ver" id="ver">Gacha Studio v0.00.1</div>
+ </div>
+ <div id="stageWrap">
+  <div id="stage" style="position:relative"><div id="bubble"></div><div id="svgHost" style="width:100%;height:100%"></div></div>
+  <div id="bar">
+   <button id="playBtn" style="width:52px">⏸</button>
+   <input type="range" id="scrub" min="0" max="1000" value="0">
+   <span id="time" style="font-size:12px;color:#999">0.0s</span>
+  </div>
+ </div>
+ <div class="panel right">
+  <h2>Gerakan</h2>
+  <div class="grid" id="presets">
+   <button data-p="idle" class="on">Idle</button><button data-p="talk">Bicara</button>
+   <button data-p="run">Lari</button><button data-p="fall">Lari+Jatuh</button>
+   <button data-p="wave">Melambai</button><button data-p="jump">Lompat</button>
+  </div>
+  <h2>Ekspresi mulut</h2>
+  <div class="grid" id="mouths">
+   <button data-m="0" class="on">Asli</button><button data-m="39">Senyum</button>
+   <button data-m="55">Terbuka</button><button data-m="58">Kaget O</button>
+   <button data-m="54">Lebar</button><button data-m="18">Wavy</button>
+  </div>
+  <h2>Ekspor</h2>
+  <button id="pngBtn">Simpan PNG</button>
+  <button id="webmBtn">Rekam video 5 dtk</button>
+  <h2>Aplikasi</h2>
+  <button id="updateBtn">Cek update</button>
+  <div id="status2" style="font-size:11px;color:#999;line-height:1.45">
+   Rig otomatis: pivot di sendi + parenting, rambut lentur, kedip otomatis.</div>
+ </div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const SAMPLE=`||||Lunime|Pink|Rice|USA|Funny|Student|181|1|1|1|1|7|1|0|1|0|1|1|294|98|0|49|40|14|14|2|2|49|49|18|50|0|0|58|8|156|0|0|0|49|28|41|41|8|8|0|0|45|45|118|0|12|12|27|34|0|74|26|0|0|0|0|0|0|0|1|1|0|1|2|2|11|1|11|11|1|6|1|1|2|1|1|1|1|1|1|4|0|0|15|0|0|1|0|1|1|1|1|0|0|0|0|0|0|0|1|12|0|0|0|1|12|0|0|0|1|1|0|0|0|1|1|0|2|18|6|12|0|-2|18|6|12|0|0|0|4|15|0|-1|0|1|20|3|-8|-2|2|19|345|-3|-3|20|16|0|0|2|5|19|0|0|0|1|1|0|0|0|1|1|0|0|0|1|1|0|0|0|1|1|0|0|0|1|1|0|1|-15|0|14|0|0|0|0|1|1|0|0|0|1|1|0|1|1|3|17|2|3|14|16|18|1|1|1|348|1|1|0|0|1|1|0|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|0|0|1|1|0|1|0|0|0|1|1|-8|6|17|1|354|0|0|0|0|0|0|0|0|0|1|1|1|0|0|0|0|0|0|0|0|0|0|FFF0E7|FF8383|AD3A03|020202|AD3A03|AD3A03|020202|AD3A03|AD3A03|020202|AD3A03|AD3A03|020202|AD3A03|AD3A03|020202|020202|FF3C87|020202|9F0000|310000|020202|9F0000|310000|020202|020202|3A1F17|020202|3A1F17|8A624F|351100|8A624F|351100|191919|020202|333333|4638FF|020202|BBD4FF|8589FF|020202|FF93BC|FF8383|020202|8AAEFF|FF8383|FFFFFF|FFC2C2|FF8383|FF3F3F|FF8383|FFFFFF|020202|020202|303146|9F0000|020202|3A82FF|EBE0FF|020202|8AAEFF|0256C9|020202|8AAEFF|E0E1FF|020202|8ACEFF|191919|020202|020202|191919|2A000D|FFFFFF|AAA7CB|020202|EEE9FF|AAA7CB|020202|EEE9FF|FFFFFF|646D7B|FF3C87|FFFFFF|646D7B|FF3C87|191919|020202|FFFFFF|191919|020202|FFFFFF|FFFFFF|270021|333333|FF93EC|270021|C908A7|020202|020202|020202|020202|020202|020202|191919|020202|020202|191919|020202|020202|FFFFFF|770463|EDBDFF|FFFFFF|770463|EDBDFF|4638FF|020202|BCBBFF|191919|020202|FFFFFF|585858|020202|020202|FFFFFF|020202|A487FF|FFFFFF|020202|A487FF|FF3F3F|020202|FFC2C2|FF3F3F|020202|FFFFFF|FF3F3F|020202|FFFFFF|FF3F3F|020202|191919|8589FF|020202|FFFFFF|020202|020202|020202|FFFFFF|474F5B|B4BFCD|FFFFFF|474F5B|B4BFCD|020202|020202|020202|FFFFFF|020202|FFFFFF|020202|020202|020202|020202|020202|020202`;
+const MIYA=`Miya Edrea||16||(#6136 oc's) |||Fantasi Story|||146|25|8|13|8|9|1|0|1|0|1|1|52|28|63|78|17|9|9|1|1|3|3|21|0|0|0|91|48|0|184|54|192|92|23|98|98|22|22|8|117|29|29|55|13|0|0|11|11|39|123|128|0|0|0|16|20|0|0|1|1|0|1|2|2|6|10|11|11|1|15|1|1|2|12|15|33|357|7|1|0|0|0|6|0|3|1|0|1|1|1|1|0|0|0|0|0|3|2|3|18|0|1|2|3|18|0|3|0|5|6|3|-3|0|5|6|-3|0|14|10|12|-6|3|14|10|12|6|0|0|6|14|3|0|-1|4|17|0|-30|-32|12|12|156|5|5|19|15|0|10|4|19|20|0|-26|-12|17|12|312|6|8|19|19|354|32|0|12|18|30|12|12|20|17|51|2|2|19|20|0|4|4|18|1|0|0|0|0|1|1|0|0|0|1|1|345|1|3|3|9|20|1|2|22|19|6|1|2|69|2|2|129|-6|18|18|6|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|0|0|1|1|20|1|0|10|-6|3|2|86|8|1|15|318|0|0|4|-10|0|0|0|-2|0|1|1|1|0|0|0|-4|-8|-12|0|0|0|0|FFE2D4|8A624F|483B62|14002C|483B62|483B62|483B62|483B62|483B62|14002C|483B62|483B62|14002C|483B62|483B62|483B62|FFFC02|46291B|82A1CB|3A82FF|AA7860|A17261|3A82FF|AA7860|A17261|FFFFFF|989898|FFFFFF|989898|3A027E|2E263F|3A027E|2E263F|191919|020202|ECECEC|FFFFFF|020202|BBD4FF|036AF7|020202|036AF7|FF3F3F|020202|8AAEFF|FFE2D4|8589FF|FFFFFF|020202|FF8383|664430|FFFFFF|483B62|483B62|27170F|483B62|14002C|483B62|483B62|2E263F|2E263F|483B62|2E263F|483B62|FFEB58|FFF9E7|9A8E54|191919|432A41|191919|FFFFFF|646D7B|AAA7CB|D4D4D4|FFFFFF|D4D4D4|D4D4D4|FFFFFF|D4D4D4|FFFFFF|7F7EA6|B4BFCD|FFFFFF|7F7EA6|B4BFCD|FFFFFF|D4D4D4|FFFFFF|FFFFFF|D4D4D4|FFFFFF|020202|191919|770463|191919|191919|7B7B7B|FFFFFF|020202|AAA7CB|FFFFFF|020202|AAA7CB|020202|191919|FFFFFF|020202|191919|FFFFFF|FFFFFF|7F7EA6|ECF0FF|FFFFFF|7F7EA6|ECF0FF|93A1B1|ECF0FF|93A1B1|FFFFFF|7F7EA6|FFFFFF|FFFFFF|7F7EA6|FFFFFF|FFFFFF|020202|A487FF|FFFFFF|020202|A487FF|FF3F3F|020202|FFC2C2|333333|020202|EEE9FF|FF3C87|2A000D|FFFFFF|FF3F3F|020202|191919|FFFFFF|D4D4D4|FFFC02|FFFFFF|D4D4D4|020202|FFFFFF|FFFFFF|FFFFFF|FFFFFF|020202|191919|020202|AA6BA9|020202|FFFFFF|020202|FFFFFF|020202|FFFFFF|020202|585858|020202|020202`;
+let PACK=null, LEAVES=[], BOUNDS=null, preset='idle', mouthOverride=0;
+let playing=true, t0=performance.now(), tPause=0, scrubT=null;
+const DUR={idle:4,talk:4,run:2,fall:5,wave:2,jump:1.6};
+
+async function inflate(bytes,format){
+  const ds=new DecompressionStream(format);
+  const stream=new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function unzip(buf){
+  const dv=new DataView(buf); const files={};
+  let eocd=-1;
+  for(let i=buf.byteLength-22;i>=0;i--){ if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;} }
+  const count=dv.getUint16(eocd+10,true); let off=dv.getUint32(eocd+16,true);
+  for(let n=0;n<count;n++){
+    const method=dv.getUint16(off+10,true), csize=dv.getUint32(off+20,true);
+    const nlen=dv.getUint16(off+28,true), elen=dv.getUint16(off+30,true), clen=dv.getUint16(off+32,true);
+    const lho=dv.getUint32(off+42,true);
+    const name=new TextDecoder().decode(new Uint8Array(buf,off+46,nlen));
+    const lnlen=dv.getUint16(lho+26,true), lelen=dv.getUint16(lho+28,true);
+    const data=new Uint8Array(buf,lho+30+lnlen+lelen,csize);
+    files[name]= method===0? data : await inflate(data,'deflate-raw');
+    off+=46+nlen+elen+clen;
+  }
+  return files;
+}
+async function loadPack(){
+  const res=await fetch('https://appassets/pack.zip');
+  const buf=await res.arrayBuffer();
+  const files=await unzip(buf);
+  const J=n=>JSON.parse(new TextDecoder().decode(files[n]));
+  PACK={sg:J('gc_data/scenegraph.min.json'),fieldmap:J('gc_data/fieldmap.json'),
+    goto:J('gc_data/goto_rules.json'),rules:J('gc_data/updatechar_rules.json'),
+    tint:J('gc_data/tint_paths.json'),index:J('gc/sprites_index.json').sprites,
+    xmf:files['gc/sprites.xmf'],spriteCache:{}};
+  $('status').textContent='Asset siap. Tempel kode OC lalu impor.';
+}
+const num=v=>{const f=parseFloat(v);return isNaN(f)?v:f;};
+function compose(m1,m2){return{a:m1.a*m2.a+m1.c*m2.b,b:m1.b*m2.a+m1.d*m2.b,
+  c:m1.a*m2.c+m1.c*m2.d,d:m1.b*m2.c+m1.d*m2.d,
+  tx:m1.a*m2.tx+m1.c*m2.ty+m1.tx,ty:m1.b*m2.tx+m1.d*m2.ty+m1.ty};}
+const I={a:1,b:0,c:0,d:1,tx:0,ty:0};
+const chain=(...ms)=>ms.reduce((o,m)=>compose(o,m),{...I});
+const tr=(x,y)=>({a:1,b:0,c:0,d:1,tx:x,ty:y});
+function rot(deg,px,py){const r=deg*Math.PI/180,co=Math.cos(r),si=Math.sin(r);
+  return{a:co,b:si,c:-si,d:co,tx:px-co*px+si*py,ty:py-si*px-co*py};}
+const scaleY=(sy,py)=>({a:1,b:0,c:0,d:sy,tx:0,ty:py-sy*py});
+const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
+
+async function spriteInner(cid){
+  if(PACK.spriteCache[cid]!==undefined)return PACK.spriteCache[cid];
+  const info=PACK.index[cid+':1'];
+  if(!info){PACK.spriteCache[cid]=null;return null;}
+  const[off,len,w,h,ax0,ay0]=info;
+  const raw=await inflate(PACK.xmf.subarray(4+off+2,4+off+len-8),'deflate-raw');
+  const svg=new TextDecoder().decode(raw);
+  let inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'));
+  const vb=svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/);
+  const minx=vb?parseFloat(vb[1]):0,miny=vb?parseFloat(vb[2]):0;
+  inner=inner.replace(/gradientTransform="matrix\(([^)]+)\)"/g,(m,g)=>{
+    const p=g.split(',').map(Number);p[4]-=ax0;p[5]-=ay0;
+    return `gradientTransform="matrix(${p.join(',')})"`;});
+  const out={html:`<g transform="translate(${-(ax0+minx)} ${-(ay0+miny)})">${inner}</g>`,
+             w:w/2,h:h/2,ax:ax0+minx,ay:ay0+miny};
+  PACK.spriteCache[cid]=out;return out;
+}
+function applyCT(inner,ct){
+  if(!ct)return inner;
+  inner=inner.replace(/(fill|stroke|stop-color)="#([0-9A-Fa-f]{6})"/g,(m,attr,hex)=>{
+    const rgb=[0,2,4].map(i=>parseInt(hex.substr(i,2),16));
+    const out=rgb.map((v,i)=>Math.max(0,Math.min(255,Math.round(v*ct.mult[i]+ct.add[i]))));
+    return `${attr}="#${out.map(v=>v.toString(16).padStart(2,'0')).join('')}"`;});
+  if(ct.mult[3]!==1||ct.add[3]){
+    const op=Math.max(0,Math.min(1,ct.mult[3]+ct.add[3]/255));
+    inner=`<g opacity="${op}">${inner}</g>`;}
+  return inner;
+}
+async function buildCharacter(codeText,mouthFrame){
+  const code=codeText.trim().split('|');
+  if(code.length<200)throw new Error('Kode terlalu pendek, pakai kode offline yang panjang.');
+  const F={};
+  for(let i=0;i<Object.keys(PACK.fieldmap).length;i++){
+    const name=PACK.fieldmap[String(i)];
+    F[name]= i>=279? (code[i]??0) : (i<code.length?num(code[i]):0);
+  }
+  Object.assign(F,{updateall:2,standx:1,coloronly:1,adjustonly:1,dontupdatepose:1,
+    scenechar:1,bodymapmode:0,chatheight:0,updatestudiopose:0});
+  if(mouthFrame)F.mouth=mouthFrame;
+  const tint={}; for(const[p,f]of PACK.tint)tint['.'+p]=f;
+  const state={};
+  const st=p=>state[p]||(state[p]={});
+  function build(symbol,path,depth,matrix,ct,name){
+    let frame=parseInt(st(path).frame||1)||1;
+    const node={symbol:String(symbol),path,depth,matrix,ct,name,frame,children:[]};
+    const frames=PACK.sg[String(symbol)]; if(!frames)return node;
+    let placements=frames[String(frame)];
+    if(!placements){
+      const avail=Object.keys(frames).map(Number).sort((a,b)=>a-b);
+      frame=avail.reduce((best,k)=>Math.abs(k-frame)<Math.abs(best-frame)?k:best,avail[0]);
+      node.frame=frame;placements=frames[String(frame)];}
+    for(const[dep,[cid,mat,cname,cct]]of placements){
+      const cpath=cname?path+'.'+cname:`${path}.#${dep}`;
+      node.children.push(build(cid,cpath,dep,mat,cct,cname));}
+    return node;
+  }
+  function evalExpr(expr,headx){
+    if(expr===''||expr==null)return true;
+    let e=String(expr).replace(/this\.char\.char\.char\.head\.x/g,JSON.stringify(headx));
+    e=e.replace(/this\.(\w+)/g,'F.$1');
+    return Function('F','return ('+e+')')(F);
+  }
+  let tree=null;
+  for(let it=0;it<10;it++){
+    const before=JSON.stringify(state);
+    tree=build('25796','',0,I,null,'root');
+    let headx=0;
+    (function find(n){if(n.path==='.char.char.head')headx=st(n.path).x??n.matrix.tx;
+      n.children.forEach(find);})(tree);
+    for(const[path,field]of PACK.goto){
+      const v=F[field]; if(typeof v==='number')st(path).frame=Math.max(1,parseInt(v));}
+    for(const r of PACK.rules){
+      if(r.prop==='colorTransform')continue;
+      try{
+        if(!evalExpr(r.guard||'',headx))continue;
+        const val=evalExpr(r.expr,headx);
+        if(r.prop==='gotoAndStop'){if(typeof val==='number')st(r.path).frame=Math.max(1,parseInt(val));}
+        else st(r.path)[r.prop]=val;
+      }catch(e){}
+    }
+    if(JSON.stringify(state)===before)break;
+  }
+  tree=build('25796','',0,I,null,'root');
+  function localMatrix(node){
+    const m={...node.matrix},p=st(node.path);
+    if(!('x'in p||'y'in p||'scaleX'in p||'scaleY'in p||'rotation'in p))return m;
+    let sx=Math.hypot(m.a,m.b),sy=Math.hypot(m.c,m.d);
+    if(m.a*m.d-m.b*m.c<0)sy=-sy;
+    let r=Math.atan2(m.b,m.a);
+    const tx=p.x??m.tx,ty=p.y??m.ty;
+    sx=p.scaleX??sx;sy=p.scaleY??sy;
+    if(p.rotation!==undefined)r=p.rotation*Math.PI/180;
+    return{a:Math.cos(r)*sx,b:Math.sin(r)*sx,c:-Math.sin(r)*sy,d:Math.cos(r)*sy,tx,ty};
+  }
+  const composeCT=(parent,local)=>{
+    if(!local)return parent;
+    if(!parent)return{mult:[...local.mult],add:[...local.add]};
+    return{mult:parent.mult.map((v,i)=>v*local.mult[i]),
+           add:parent.add.map((v,i)=>v*local.mult[i]+local.add[i])};};
+  const tintCT=path=>{
+    const f=tint[path];if(!f)return null;
+    const v=String(F[f]??'').trim().replace('#','');
+    if(!/^[0-9A-Fa-f]{6}$/.test(v))return null;
+    return{mult:[0,0,0,1],add:[0,2,4].map(i=>parseInt(v.substr(i,2),16)).concat(0)};};
+  const leaves=[];
+  (function walk(node,parentM,parentCT,visible){
+    const p=st(node.path);
+    visible=visible&&p.visible!==false;
+    if(!visible)return;
+    if(node.name==='hitbox'||node.name==='chatx')return;
+    if(node.path==='.pet'&&!F.petequip)return;
+    if(node.path==='.char.emote'&&(F.emotex||0)<2)return;
+    const m=node.path?compose(parentM,localMatrix(node)):parentM;
+    let ct=composeCT(parentCT,node.ct);ct=composeCT(ct,tintCT(node.path));
+    if(ct&&ct.mult[3]===0&&ct.add[3]===0)return;
+    if(!(String(node.symbol)in PACK.sg)){leaves.push({node,m,ct});return;}
+    node.children.slice().sort((a,b)=>a.depth-b.depth)
+      .forEach(c=>walk(c,m,ct,visible));
+  })(tree,I,null,true);
+  const out=[];let bounds=[];
+  for(const{node,m,ct}of leaves){
+    const sp=await spriteInner(node.symbol);
+    if(!sp)continue;
+    let inner=applyCT(sp.html,ct);
+    const uid='s'+out.length+'_'+node.symbol;
+    for(const id of[...inner.matchAll(/id="([^"]+)"/g)].map(x=>x[1])){
+      inner=inner.split(`id="${id}"`).join(`id="${uid}_${id}"`)
+                 .split(`url(#${id})`).join(`url(#${uid}_${id})`)
+                 .split(`href="#${id}"`).join(`href="#${uid}_${id}"`);}
+    out.push({path:node.path,m,inner,uid});
+    for(const[x,y]of[[-sp.ax,-sp.ay],[sp.w-sp.ax,-sp.ay],[-sp.ax,sp.h-sp.ay],[sp.w-sp.ax,sp.h-sp.ay]])
+      bounds.push([m.a*x+m.c*y+m.tx,m.b*x+m.d*y+m.ty]);
+  }
+  const xs=bounds.map(b=>b[0]),ys=bounds.map(b=>b[1]);
+  return{leaves:out,bounds:{minx:Math.min(...xs),maxx:Math.max(...xs),
+          miny:Math.min(...ys),maxy:Math.max(...ys)}};
+}
+function animExtra(path,t){
+  const dur=DUR[preset];const at=t%dur;
+  let run=0,fall=0,recover=0,swing=0,gx=0,gy=0,lean=0,squash=1,wave=0,jump=0;
+  if(preset==='run'||preset==='fall'){
+    const rt=preset==='run'?at+0.6:at;
+    run=ss(0,0.35,rt)*(preset==='fall'?1-ss(2.35,2.75,rt):1);
+    fall=preset==='fall'?ss(2.45,3.15,rt):0;
+    recover=preset==='fall'?ss(4.15,4.85,rt):0;
+    swing=Math.sin(rt*7.2);
+    gx=preset==='fall'?-95+135*ss(0,2.45,rt)+38*fall-25*recover:0;
+    gy=-7*Math.abs(Math.sin(rt*7.2))*run+26*fall*(1-recover);
+    lean=4*run+42*fall*(1-recover);
+    squash=1-0.10*Math.exp(-((rt-3.35)**2)/0.012);
+  }else if(preset==='jump'){
+    const p=at/dur;jump=Math.sin(p*Math.PI);gy=-46*jump;lean=5*jump;swing=Math.sin(at*7.2);
+  }else if(preset==='wave'){wave=1;swing=Math.sin(at*6);}
+  const idle=(preset==='idle'||preset==='talk'||preset==='wave');
+  const w=2*Math.PI*(t/4);
+  if(idle){gy=-2*Math.sin(2*w);lean=0.55*Math.sin(w);}
+  const settle=(preset==='fall'&&at>3.3)?Math.exp(-(at-3.3)*2.2)*Math.sin((at-3.3)*13):0;
+  const globalM=chain(tr(gx,gy),rot(lean,0,0),{a:1,b:0,c:0,d:squash,tx:0,ty:0});
+  const torsoM=rot(5*run+8*fall*(1-recover)+2*swing*run+(idle?0.8*Math.sin(w):0),0,-82);
+  const headM=rot(-7*run-14*fall*(1-recover)+2.5*Math.sin(at*7.2-0.6)*run
+                  +(idle?2.1*Math.sin(w):0)-8*jump,-5,-150);
+  const hairM=rot(-6*run-14*fall*(1-recover)+6*settle+3*Math.sin(at*7.2-1.1)*run
+                  +(idle?2.7*Math.sin(w-0.75):0)-10*jump,-5,-212);
+  const armF=rot(-26*swing*run-55*fall*(1-recover)-150*wave*(0.7+0.3*Math.sin(at*6))
+                 -40*jump+(idle?-5.5*Math.sin(w):0),-23,-133);
+  const elbowF=rot(-14*Math.max(0,swing)*run-25*fall*(1-recover)
+                   +22*wave*Math.sin(at*6),-27,-106);
+  const armB=rot(26*swing*run-45*fall*(1-recover)-40*jump+(idle?4.5*Math.sin(w):0),10,-132);
+  const elbowB=rot(-12*Math.max(0,-swing)*run-20*fall*(1-recover),13,-106);
+  const legF=rot(30*swing*run+18*fall*(1-recover)+16*jump,-8,-78);
+  const kneeF=rot(-22*Math.max(0,-swing)*run+10*fall*(1-recover)-26*jump,-10,-40);
+  const legB=rot(-30*swing*run-12*fall*(1-recover)-12*jump,8,-78);
+  const kneeB=rot(-22*Math.max(0,swing)*run+8*fall*(1-recover)-20*jump,9,-40);
+  let extra;
+  if(path.includes('.head.head.')||path.startsWith('.char.char.head.')){
+    extra=chain(globalM,torsoM,headM);
+    if(/\.(fronthair|rearhair|ahoge|ponytail|backhair)\./.test(path))extra=chain(extra,hairM);
+  }else if(path.startsWith('.char.char.shoulder.'))extra=chain(globalM,torsoM,armF);
+  else if(path.startsWith('.char.char.handx.'))extra=chain(globalM,torsoM,armF,elbowF);
+  else if(path.startsWith('.char.char.backshoulder.'))extra=chain(globalM,torsoM,armB);
+  else if(path.startsWith('.char.char.backhand.'))extra=chain(globalM,torsoM,armB,elbowB);
+  else if(path.startsWith('.char.char.thigh.'))extra=chain(globalM,legF);
+  else if(path.startsWith('.char.char.foot.'))extra=chain(globalM,legF,kneeF);
+  else if(path.startsWith('.char.char.backthigh.'))extra=chain(globalM,legB);
+  else if(path.startsWith('.char.char.backfoot.'))extra=chain(globalM,legB,kneeB);
+  else if(path.includes('.backhair.'))extra=chain(globalM,torsoM,headM,hairM);
+  else if(path.includes('.scarf.'))
+    extra=chain(globalM,torsoM,rot(-10*run-22*fall*(1-recover)
+      +4*Math.sin(at*7.2-0.8)*run+(idle?2*Math.sin(w-0.45):0),-5,-146));
+  else extra=chain(globalM,torsoM);
+  // blink
+  const bt=t%3.4;let blink=1;
+  if(bt<0.16)blink=0.08+0.92*Math.abs(bt-0.08)/0.08;
+  if(path.includes('.eye1.'))extra=chain(extra,scaleY(blink,-187));
+  if(path.includes('.eye2.'))extra=chain(extra,scaleY(blink,-187));
+  return{extra,run,fall,recover,settle,at};
+}
+function hairBend(t){
+  const dur=DUR[preset],at=t%dur;
+  if(preset!=='run'&&preset!=='fall'&&preset!=='jump')return{x:3*Math.sin(2*Math.PI*t/4-0.75),y:0};
+  const rt=preset==='run'?at+0.6:at;
+  const run=ss(0,0.35,rt)*(preset==='fall'?1-ss(2.35,2.75,rt):1);
+  const fall=preset==='fall'?ss(2.45,3.15,rt):0;
+  const recover=preset==='fall'?ss(4.15,4.85,rt):0;
+  const settle=(preset==='fall'&&at>3.3)?Math.exp(-(at-3.3)*2.2)*Math.sin((at-3.3)*13):0;
+  const jump=preset==='jump'?Math.sin(at/dur*Math.PI):0;
+  return{x:-26*run-34*fall*(1-recover)+16*settle+7*Math.sin(rt*7.2-1.25)*run,
+          y:-10*run-30*fall*(1-recover)+8*Math.abs(settle)-16*jump};
+}
+function renderFrame(t){
+  if(!LEAVES.length)return;
+  const W=1280,H=720,pad=preset==='fall'?105:55;
+  const b=BOUNDS,bw=b.maxx-b.minx,bh=b.maxy-b.miny;
+  const scale=Math.min((W-2*pad)/bw,(H-2*pad)/bh);
+  const tx=(W-bw*scale)/2-b.minx*scale,ty=(H-bh*scale)/2-b.miny*scale;
+  const bend=hairBend(t);
+  let parts='';
+  for(const leaf of LEAVES){
+    const{extra}=animExtra(leaf.path,t);
+    const am=compose(extra,leaf.m);
+    const g=`<g transform="matrix(${am.a} ${am.b} ${am.c} ${am.d} ${am.tx} ${am.ty})">${leaf.inner}</g>`;
+    if(/\.(fronthair|rearhair|ahoge|ponytail|backhair)\./.test(leaf.path)){
+      const bands=7,y0=-282,y1=-100;
+      for(let bi=0;bi<bands;bi++){
+        const by0=y0+(y1-y0)*bi/bands,by1=y0+(y1-y0)*(bi+1)/bands,f=(bi+0.5)/bands;
+        const cid=`hc_${leaf.uid}_${bi}`;
+        parts+=`<clipPath id="${cid}"><rect x="-220" y="${by0-1}" width="440" height="${by1-by0+2}"/></clipPath>`+
+          `<g clip-path="url(#${cid})" transform="translate(${bend.x*f*f} ${bend.y*f*f})">${g}</g>`;
+      }
+    }else parts+=g;
+  }
+  const ground=(preset==='run'||preset==='fall'||preset==='jump')
+    ?`<ellipse cx="640" cy="${ty+18*scale}" rx="430" ry="26" fill="#00000018"/><rect x="0" y="${ty+8*scale}" width="1280" height="4" fill="#00000022"/>`:'';
+  $('svgHost').innerHTML=
+   `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="100%" height="100%">`+
+   `<rect width="${W}" height="${H}" fill="${$('bg').value}"/>${ground}`+
+   `<g transform="matrix(${scale} 0 0 ${scale} ${tx} ${ty})">${parts}</g></svg>`;
+  $('bubble').style.display=preset==='talk'&&$('dialog').value?'block':'none';
+  $('bubble').textContent=$('dialog').value;
+}
+let currentCode=SAMPLE,talkTimer=null;
+async function importCode(code){
+  $('status').textContent='Menyusun OC + memasang rig…';
+  try{
+    const built=await buildCharacter(code,mouthOverride||0);
+    LEAVES=built.leaves;BOUNDS=built.bounds;currentCode=code;
+    localStorage.setItem('zorigCode',code);
+    $('status').textContent=`OC siap, ${LEAVES.length} potongan, rig pivot+parenting terpasang.`;
+    renderFrame(currentT());
+  }catch(e){$('status').textContent='Gagal: '+e.message;}
+}
+function currentT(){
+  if(scrubT!==null)return scrubT;
+  return playing?(performance.now()-t0)/1000:tPause;
+}
+function loop(){
+  const t=currentT(),dur=DUR[preset];
+  if(playing&&scrubT===null){
+    renderFrame(t);
+    $('scrub').value=Math.round((t%dur)/dur*1000);
+    $('time').textContent=(t%dur).toFixed(1)+'s';
+  }
+  requestAnimationFrame(loop);
+}
+async function setPreset(p){
+  preset=p;t0=performance.now();tPause=0;scrubT=null;playing=true;$('playBtn').textContent='⏸';
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  clearInterval(talkTimer);
+  if(p==='talk'){
+    const frames=[18,38,39,55,39,38];let i=0;
+    talkTimer=setInterval(async()=>{
+      const built=await buildCharacter(currentCode,frames[i++%frames.length]);
+      LEAVES=built.leaves;BOUNDS=built.bounds;renderFrame(currentT());
+    },150);
+  }else if(p==='fall'){
+    // mouth: talk while running, O while falling, wide on landing
+    let last=0;
+    talkTimer=setInterval(async()=>{
+      const at=currentT()%DUR.fall;
+      const f=at<2.4?[18,38,39,55][Math.floor(at*6)%4]:at<3.3?58:at<4.15?54:18;
+      if(f!==last){last=f;
+        const built=await buildCharacter(currentCode,f);
+        LEAVES=built.leaves;BOUNDS=built.bounds;}
+    },120);
+  }else{
+    const built=await buildCharacter(currentCode,mouthOverride||0);
+    LEAVES=built.leaves;BOUNDS=built.bounds;renderFrame(currentT());
+  }
+}
+$('importBtn').onclick=()=>importCode($('code').value);
+$('tplYerra').onclick=()=>{$('code').value=SAMPLE;importCode(SAMPLE);};
+$('tplMiya').onclick=()=>{$('code').value=MIYA;importCode(MIYA);};
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>setPreset(b.dataset.p));
+document.querySelectorAll('#mouths button').forEach(b=>b.onclick=async()=>{
+  mouthOverride=parseInt(b.dataset.m);
+  document.querySelectorAll('#mouths button').forEach(x=>x.classList.toggle('on',x===b));
+  if(preset!=='talk'&&preset!=='fall')importCode(currentCode);});
+$('playBtn').onclick=()=>{
+  if(playing){tPause=currentT();playing=false;$('playBtn').textContent='▶';}
+  else{t0=performance.now()-tPause*1000;playing=true;scrubT=null;$('playBtn').textContent='⏸';}};
+$('scrub').oninput=e=>{
+  scrubT=e.target.value/1000*DUR[preset];playing=false;$('playBtn').textContent='▶';
+  $('time').textContent=scrubT.toFixed(1)+'s';renderFrame(scrubT);};
+$('bg').onchange=()=>renderFrame(currentT());
+$('dialog').oninput=()=>renderFrame(currentT());
+function saveFile(name,mime,base64){
+  if(window.AndroidBridge)AndroidBridge.saveFile(name,mime,base64);
+  else{const a=document.createElement('a');a.href='data:'+mime+';base64,'+base64;a.download=name;a.click();}
+}
+$('pngBtn').onclick=()=>{
+  const svg=$('svgHost').querySelector('svg');
+  const xml=new XMLSerializer().serializeToString(svg);
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement('canvas');c.width=1280;c.height=720;
+    c.getContext('2d').drawImage(img,0,0,1280,720);
+    saveFile('zorig.png','image/png',c.toDataURL('image/png').split(',')[1]);
+    $('status2').textContent='PNG disimpan ke Download.';};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);};
+$('webmBtn').onclick=async()=>{
+  $('status2').textContent='Merekam 5 detik…';
+  const c=document.createElement('canvas');c.width=1280;c.height=720;
+  const ctx=c.getContext('2d');
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:'video/webm'});
+  const chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=async()=>{
+    const buf=new Uint8Array(await new Blob(chunks).arrayBuffer());
+    let bin='';for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode(...buf.subarray(i,i+8192));
+    saveFile('zorig.webm','video/webm',btoa(bin));
+    $('status2').textContent='Video disimpan ke Download.';};
+  rec.start();
+  const start=performance.now();
+  (function draw(){
+    const svg=$('svgHost').querySelector('svg');
+    const xml=new XMLSerializer().serializeToString(svg);
+    const img=new Image();
+    img.onload=()=>ctx.drawImage(img,0,0,1280,720);
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+    if(performance.now()-start<5000)requestAnimationFrame(draw);else rec.stop();
+  })();};
+$('updateBtn').onclick=()=>{if(window.AndroidBridge)AndroidBridge.checkUpdate();};
+(async()=>{
+  try{
+    await loadPack();
+    const saved=localStorage.getItem('zorigCode');
+    $('code').value=saved||SAMPLE;
+    await importCode(saved||SAMPLE);
+    loop();
+  }catch(e){$('status').textContent='Gagal memuat asset: '+e.message;}
+})();
+</script></body></html>
