@@ -15,8 +15,8 @@ button{background:#1b1b21;color:#f2f2f4;border:1px solid #2b2b33;border-radius:1
 button:active{background:#26262f}button.on{background:#f2f2f4;color:#111;border-color:#f2f2f4;font-weight:700}
 button.big{background:#f2f2f4;color:#111;border-color:#f2f2f4;font-weight:700}
 #mid{flex:1;display:flex;gap:5px;min-height:0}
-.panel{width:min(186px,23vw);padding:10px;display:flex;flex-direction:column;gap:7px;overflow-y:auto;transition:margin .25s}
-.panel.hideL{margin-left:min(-186px,-23vw)}.panel.hideR{margin-right:min(-186px,-23vw)}
+.panel{width:min(172px,21.5vw);padding:10px;display:flex;flex-direction:column;gap:7px;overflow-y:auto;transition:margin .25s}
+.panel.hideL{margin-left:min(-172px,-21.5vw)}.panel.hideR{margin-right:min(-172px,-21.5vw)}
 h2{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;margin-top:4px}
 h3{font-size:11px;color:#9a9aa5;text-transform:uppercase;letter-spacing:1px;margin-top:6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -26,11 +26,11 @@ input[type=text]{width:100%;background:#17171c;color:#fff;border:1px solid #2b2b
 select{background:#17171c;color:#fff;border:1px solid #2b2b33;border-radius:10px;padding:9px;width:100%}
 label.sl{display:block;font-size:12px;color:#c9c9d2;margin-top:2px}
 label.sl .v{float:right;color:#fff;font-weight:600}
-label.sl input{width:100%;accent-color:#f2f2f4;height:22px}
+label.sl input{width:100%;accent-color:#f2f2f4;height:26px}
 #stageWrap{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
 #stage{flex:1;position:relative;overflow:hidden;border-radius:16px}
 #bottom{display:flex;gap:6px;align-items:stretch;padding:7px 9px}
-#tracks{width:150px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+#tracks{width:132px;display:flex;flex-direction:column;gap:6px;font-size:13px}
 .track{display:flex;justify-content:space-between;background:#17171c;border:1px solid #232329;border-radius:9px;padding:5px 8px;font-size:12px;cursor:pointer}
 .track.on{border-color:#f2f2f4}
 #tlWrap{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -57,6 +57,9 @@ label.sl input{width:100%;accent-color:#f2f2f4;height:22px}
   <button id="modeMotion">Timeline</button>
   <button id="toggleR">Proyek</button>
  </div>
+ <div id="guide" class="card" style="display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:12px">
+  <span><b>Cara pakai:</b> 1) Tap karakter &nbsp; 2) Tap <b>Rig</b>, seret titik tulang kuningnya &nbsp; 3) Geser timeline &nbsp; 4) <b>+ Tambah Keyframe</b> &nbsp; 5) Putar</span>
+  <span style="flex:1"></span><button id="guideClose">Tutup</button></div>
  <div id="mid">
   <div class="card" id="rail" style="width:44px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 5px">
    <button id="railHome" title="Studio" style="width:34px;height:34px;padding:0">⌂</button>
@@ -346,7 +349,7 @@ const BONES={
 const EXPR={normal:{mouth:0,eyeOpen:1,brow:0},senyum:{mouth:39,eyeOpen:0.55,brow:-3},
  kaget:{mouth:58,eyeOpen:1.35,brow:-7},marah:{mouth:54,eyeOpen:0.7,brow:7},
  sedih:{mouth:18,eyeOpen:0.6,brow:-5},malu:{mouth:39,eyeOpen:0.45,brow:-4}};
-let CHARS=[],SEL=0,PROP='none',undoStack=[],showBones=false,boneTab='head';
+let CHARS=[],SEL=0,PROP='none',undoStack=[],showBones=true,boneTab='head';
 const sceneDur=()=>parseFloat($('sceneDur').value);
 const sel=()=>CHARS[SEL];
 function snapshot(){undoStack.push(projectJSON());if(undoStack.length>30)undoStack.shift();}
@@ -598,22 +601,45 @@ $('playBtn').onclick=()=>{
 $('scrub').oninput=e=>{
   scrubT=e.target.value/1000*sceneDur();playing=false;$('playBtn').textContent='Putar';
   renderFrame(scrubT);};
-let drag=null;
+let drag=null,boneDrag=null;
+const JOINT_BONE={kepala:'head',pinggang:'waist',bahuF:'shF',sikuF:'elF',bahuB:'shB',sikuB:'elB',pinggulF:'hipF',lututF:'kneeF',pinggulB:'hipB',lututB:'kneeB',rambut:'hairX'};
+function jointScreen(c){
+  const b=c.bounds,bw=b.maxx-b.minx,bh=b.maxy-b.miny;
+  const base=Math.min((1280-90)/bw,(720-36)/bh)*c.s;
+  return JOINTS.map(([n,x,y])=>[n,640+c.x+(x-(b.minx+bw/2))*base*c.flip,360+c.y+(y-(b.miny+bh/2))*base]);
+}
+$('guideClose').onclick=()=>$('guide').style.display='none';
 $('stage').addEventListener('pointerdown',e=>{
   const r=$('stage').getBoundingClientRect();
   const sx=(e.clientX-r.left)/r.width*1280,sy=(e.clientY-r.top)/r.height*720;
   let best=-1,bd=1e9;
   CHARS.forEach((c,i)=>{const d=Math.hypot(640+c.x-sx,360+c.y-sy);if(d<bd){bd=d;best=i;}});
-  if(best>=0&&bd<340){SEL=best;drag={dx:sx-(640+sel().x),dy:sy-(360+sel().y)};syncUI();renderFrame(currentT());}
+  if(best>=0){SEL=best;
+    if(showBones){
+      let bj=null,bjd=1e9;
+      for(const[n,jx,jy]of jointScreen(sel())){const d=Math.hypot(jx-sx,jy-sy);if(d<bjd){bjd=d;bj=[n,jx,jy];}}
+      if(bj&&bjd<70){boneDrag={key:JOINT_BONE[bj[0]],jx:bj[1],jy:bj[2],
+        a0:Math.atan2(sy-bj[2],sx-bj[1]),v0:sel().pose[JOINT_BONE[bj[0]]]};
+        $('status').textContent='Menggerakkan tulang: '+bj[0];syncUI();return;}
+    }
+    if(bd<340){drag={dx:sx-(640+sel().x),dy:sy-(360+sel().y)};syncUI();renderFrame(currentT());}}
 });
 $('stage').addEventListener('pointermove',e=>{
+  const r0=$('stage').getBoundingClientRect();
+  if(boneDrag){
+    const sx=(e.clientX-r0.left)/r0.width*1280,sy=(e.clientY-r0.top)/r0.height*720;
+    let d=(Math.atan2(sy-boneDrag.jy,sx-boneDrag.jx)-boneDrag.a0)*180/Math.PI;
+    if(sel().flip<0)d=-d;
+    sel().pose[boneDrag.key]=Math.max(-140,Math.min(140,boneDrag.v0+d));
+    boneSliders();renderFrame(currentT());return;
+  }
   if(!drag)return;const r=$('stage').getBoundingClientRect();
   const sx=(e.clientX-r.left)/r.width*1280,sy=(e.clientY-r.top)/r.height*720;
   const c=sel();c.x=Math.round(sx-640-drag.dx);c.y=Math.round(sy-360-drag.dy);
   $('posX').value=c.x;$('posY').value=c.y;$('posXv').textContent=c.x;$('posYv').textContent=c.y;
   renderFrame(currentT());
 });
-addEventListener('pointerup',()=>drag=null);
+addEventListener('pointerup',()=>{drag=null;boneDrag=null;});
 function projectJSON(){
   return JSON.stringify({chars:CHARS.map(c=>({name:c.name,code:c.code,x:c.x,y:c.y,s:c.s,rot:c.rot,flip:c.flip,
     mouth:c.mouth,expr:c.expr,dialog:c.dialog,bubble:c.bubble,pose:c.pose,kfs:c.kfs})),
